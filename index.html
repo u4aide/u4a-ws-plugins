@@ -607,6 +607,27 @@
       }];
     }
 
+    function populateVersionFilter() {
+      const t = I18N[lang];
+      const plugins = (manifestData && manifestData.plugins) || [];
+      const catFilter = elCategory.value || "all";
+      const scoped = catFilter === "all"
+        ? plugins
+        : plugins.filter((p) => p.category === catFilter);
+
+      const curVer = elVersion.value || "all";
+      const verSet = new Set();
+      for (const p of scoped) {
+        for (const v of getPluginVersions(p)) {
+          if (v.version) verSet.add(v.version);
+        }
+      }
+      const vers = Array.from(verSet).sort((a, b) => b.localeCompare(a, undefined, { numeric: true }));
+      elVersion.innerHTML = `<option value="all">${t.allVersions}</option>` +
+        vers.map((v) => `<option value="${v}">v${v}</option>`).join("");
+      elVersion.value = vers.includes(curVer) ? curVer : "all";
+    }
+
     function populateFilters() {
       const t = I18N[lang];
       const plugins = (manifestData && manifestData.plugins) || [];
@@ -617,17 +638,7 @@
         cats.map((c) => `<option value="${c}">🧩 ${getCategoryLabel(c, plugins)}</option>`).join("");
       elCategory.value = cats.includes(curCat) ? curCat : "all";
 
-      const curVer = elVersion.value || "all";
-      const verSet = new Set();
-      for (const p of plugins) {
-        for (const v of getPluginVersions(p)) {
-          if (v.version) verSet.add(v.version);
-        }
-      }
-      const vers = Array.from(verSet).sort((a, b) => b.localeCompare(a, undefined, { numeric: true }));
-      elVersion.innerHTML = `<option value="all">${t.allVersions}</option>` +
-        vers.map((v) => `<option value="${v}">v${v}</option>`).join("");
-      elVersion.value = vers.includes(curVer) ? curVer : "all";
+      populateVersionFilter();
     }
 
     function applyStaticText() {
@@ -829,7 +840,10 @@
       render();
     });
     elSearch.addEventListener("input", render);
-    elCategory.addEventListener("change", render);
+    elCategory.addEventListener("change", () => {
+      populateVersionFilter();
+      render();
+    });
     elVersion.addEventListener("change", render);
 
     boot();
