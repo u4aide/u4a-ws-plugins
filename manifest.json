@@ -7,7 +7,7 @@
       "id": "u4a-en2ko-translator",
       "category": "translator",
       "direction": "en->ko",
-      "version": "1.2.2",
+      "version": "4.0.0",
       "tier": "light",
       "label": {
         "ko": "경량 번역 (OPUS-MT · 저사양/빠름)",
@@ -25,9 +25,9 @@
         "gpuRequired": false
       },
       "download": {
-        "fileName": "U4A-WS-PRD-En2Ko-Translator-Plugin-Setup-v1.2.2.exe",
+        "fileName": "U4A-WS-PRD-En2Ko-Translator-Plugin-Setup-v4.0.0.exe",
         "sizeMb": 325.14,
-        "url": "https://github.com/u4aide/u4a-ws-plugins/releases/download/translator-opus-v1.2.2/U4A-WS-PRD-En2Ko-Translator-Plugin-Setup-v1.2.2.exe"
+        "url": "https://github.com/u4aide/u4a-ws-plugins/releases/download/translator-opus-v4.0.0/U4A-WS-PRD-En2Ko-Translator-Plugin-Setup-v4.0.0.exe"
       },
       "license": "CC-BY-4.0"
     },
@@ -35,7 +35,7 @@
       "id": "u4a-en2ko-translator-hymt2",
       "category": "translator",
       "direction": "en->ko",
-      "version": "1.1.2",
+      "version": "4.0.0",
       "tier": "standard",
       "label": {
         "ko": "고품질 번역 (Hy-MT2 · 중/고사양)",
@@ -55,9 +55,9 @@
         "recommendedGpu": "Vulkan GPU (VRAM 2GB+)"
       },
       "download": {
-        "fileName": "U4A-WS-PRD-En2Ko-HyMT2-Plugin-Setup-v1.1.2.exe",
+        "fileName": "U4A-WS-PRD-En2Ko-HyMT2-Plugin-Setup-v4.0.0.exe",
         "sizeMb": 1106.73,
-        "url": "https://github.com/u4aide/u4a-ws-plugins/releases/download/translator-hymt2-v1.1.2/U4A-WS-PRD-En2Ko-HyMT2-Plugin-Setup-v1.1.2.exe"
+        "url": "https://github.com/u4aide/u4a-ws-plugins/releases/download/translator-hymt2-v4.0.0/U4A-WS-PRD-En2Ko-HyMT2-Plugin-Setup-v4.0.0.exe"
       },
       "license": "Apache-2.0"
     }

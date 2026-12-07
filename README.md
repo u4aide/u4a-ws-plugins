@@ -13,8 +13,8 @@ Official plugins and local AI extensions distribution hub for **U4A Workspace**.
 
 | 플러그인 | 추천 용도 | PC 최소 / 권장 사양 | 설치 파일 크기 | 최신 버전 | 다운로드 |
 | :--- | :--- | :--- | :---: | :---: | :---: |
-| **경량 번역 (OPUS-MT)**<br>`u4a-en2ko-translator` | 저사양 PC, 빠른 단문·화면 번역 | **최소**: Win 10/11 64-bit, CPU 전용, RAM 4GB+ | ~325 MB | `v1.2.2` | [다운로드 (.exe)](https://github.com/u4aide/u4a-ws-plugins/releases/download/translator-opus-v1.2.2/U4A-WS-PRD-En2Ko-Translator-Plugin-Setup-v1.2.2.exe) |
-| **고품질 번역 (Hy-MT2)**<br>`u4a-en2ko-translator-hymt2` | SAP Help, 기술 문서, 용어집(Glossary) 번역 | **최소**: Win 10/11 64-bit, RAM 8GB+, 여유공간 1.5GB+<br>**권장**: RAM 16GB+, Vulkan GPU (VRAM 2GB+) | ~1.1 GB | `v1.1.2` | [다운로드 (.exe)](https://github.com/u4aide/u4a-ws-plugins/releases/download/translator-hymt2-v1.1.2/U4A-WS-PRD-En2Ko-HyMT2-Plugin-Setup-v1.1.2.exe) |
+| **경량 번역 (OPUS-MT)**<br>`u4a-en2ko-translator` | 저사양 PC, 빠른 단문·화면 번역 | **최소**: Win 10/11 64-bit, CPU 전용, RAM 4GB+ | ~325 MB | `v4.0.0` | [다운로드 (.exe)](https://github.com/u4aide/u4a-ws-plugins/releases/download/translator-opus-v4.0.0/U4A-WS-PRD-En2Ko-Translator-Plugin-Setup-v4.0.0.exe) |
+| **고품질 번역 (Hy-MT2)**<br>`u4a-en2ko-translator-hymt2` | SAP Help, 기술 문서, 용어집(Glossary) 번역 | **최소**: Win 10/11 64-bit, RAM 8GB+, 여유공간 1.5GB+<br>**권장**: RAM 16GB+, Vulkan GPU (VRAM 2GB+) | ~1.1 GB | `v4.0.0` | [다운로드 (.exe)](https://github.com/u4aide/u4a-ws-plugins/releases/download/translator-hymt2-v4.0.0/U4A-WS-PRD-En2Ko-HyMT2-Plugin-Setup-v4.0.0.exe) |
 
 - 전체 릴리즈 목록 보기: [Releases](https://github.com/u4aide/u4a-ws-plugins/releases)
 
