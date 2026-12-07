@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" translate="no" class="notranslate dark">
+<html lang="ko" translate="no" class="notranslate scheme-light data-[theme=dark]:scheme-dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,509 +7,83 @@
   <meta name="googlebot" content="notranslate" />
   <title>U4A Workspace Plugins — Official Download Portal</title>
   <link rel="icon" type="image/png" href="./assets/logo.png" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: "class",
-      theme: {
-        extend: {
-          colors: {
-            u4aBg: "#0b0a14",
-            u4aSurface: "#141225",
-            u4aSurface2: "#1c1833"
-          }
-        }
-      }
-    };
-  </script>
-  <style>
-    :root { color-scheme: dark; }
-    body {
-      background:
-        radial-gradient(circle at 15% 10%, rgba(192, 38, 211, 0.16), transparent 40%),
-        radial-gradient(circle at 85% 15%, rgba(34, 211, 238, 0.14), transparent 38%),
-        #0b0a14;
-    }
-    select option {
-      background-color: #141225;
-      color: #f8fafc;
-    }
-    details.category-panel > summary::-webkit-details-marker { display: none; }
-    details.category-panel[open] .category-chevron { transform: rotate(180deg); }
-  </style>
+  <!-- src/tailwind.css 를 `npm run build` 한 결과. CDN 은 쓰지 않는다 -->
+  <link rel="stylesheet" href="./assets/tailwind.css" />
+  <!-- 화면이 그려지기 전에 테마를 정해야 하므로 head 에 둔다 -->
+  <script src="./assets/theme.js"></script>
 </head>
-<body class="min-h-screen text-slate-50 antialiased selection:bg-fuchsia-500/30">
-  <div class="mx-auto max-w-6xl px-5 py-8 pb-24">
-    <!-- Header -->
-    <header class="mb-7 flex flex-wrap items-center justify-between gap-4 border-b border-purple-500/20 pb-6">
-      <div class="flex items-center gap-3.5">
-        <img
-          src="./assets/logo.png"
-          alt="U4A Workspace Plugins"
-          class="h-13 w-13 rounded-xl shadow-[0_8px_24px_rgba(192,38,211,0.28)]"
-          style="width:52px;height:52px;"
-        />
-        <div>
-          <h1 class="text-2xl font-bold tracking-tight text-white">U4A Workspace Plugins</h1>
-          <p id="subtitle" class="mt-0.5 text-sm text-slate-400">
-            U4A Workspace 공식 로컬 AI 및 확장 플러그인 다운로드 포털
-          </p>
-        </div>
-      </div>
+<body class="min-h-screen bg-page font-sans text-ink antialiased wrap-anywhere break-keep selection:bg-accent/25 **:focus-visible:outline-2 **:focus-visible:outline-offset-2 **:focus-visible:outline-accent">
 
-      <div class="flex items-center gap-2.5">
-        <div class="inline-flex overflow-hidden rounded-xl border border-purple-500/25 bg-u4aSurface" role="group" aria-label="Language">
-          <button
-            id="btn-ko"
-            type="button"
-            class="cursor-pointer px-3.5 py-2 text-xs font-semibold transition-all"
-          >한국어</button>
-          <button
-            id="btn-en"
-            type="button"
-            class="cursor-pointer px-3.5 py-2 text-xs font-semibold transition-all"
-          >English</button>
-        </div>
-        <a
-          href="https://github.com/u4aide/u4a-ws-plugins/releases"
-          target="_blank"
-          rel="noopener"
-          class="inline-flex items-center gap-1.5 rounded-xl border border-purple-500/25 bg-u4aSurface px-3.5 py-2 text-xs font-semibold text-slate-100 transition hover:border-cyan-400/70"
-        >
-          <span id="lbl-releases">전체 릴리즈</span> ↗
-        </a>
-      </div>
-    </header>
-
-    <!-- Notice -->
-    <div id="notice-text" class="mb-6 rounded-xl border border-cyan-400/25 bg-cyan-400/10 px-4 py-3 text-sm text-cyan-100">
-      💡 모든 플러그인은 별도 Python·npm 설치 없이 Windows 설치 파일(.exe) 실행만으로 설치되며, 데이터는 로컬 PC 내부에서만 처리됩니다. 설치 전 U4A Workspace를 종료해 주세요.
+  <header class="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-3 px-5 py-4">
+    <div class="flex items-center gap-2.5">
+      <img src="./assets/logo.png" alt="" class="size-8 rounded-lg" />
+      <span class="font-serif text-lg tracking-tight">U4A Workspace Plugins</span>
     </div>
 
-    <!-- Filter Toolbar -->
-    <div class="mb-7 grid grid-cols-1 gap-3 md:grid-cols-[minmax(200px,1fr)_minmax(270px,330px)_155px]">
-      <div class="flex flex-col gap-1.5">
-        <label for="search-input" id="lbl-search" class="text-xs font-semibold tracking-wide text-slate-400">플러그인 검색</label>
-        <input
-          id="search-input"
-          type="search"
-          placeholder="이름, 모델, 기능 검색..."
-          class="rounded-xl border border-purple-500/25 bg-u4aSurface px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 outline-none transition focus:border-cyan-400"
-        />
+    <div class="flex items-center gap-2">
+      <div class="flex rounded-full bg-sunken p-0.5" role="group" aria-label="Theme">
+        <button type="button" data-theme-button="light" data-i18n-label="themeLight" title="화이트" aria-label="화이트" class="cursor-pointer rounded-full px-2.5 py-1 text-ink-mute transition aria-pressed:bg-surface aria-pressed:text-ink aria-pressed:shadow-sm">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true"><circle cx="10" cy="10" r="3.5"/><path d="M10 2v2m0 12v2M2 10h2m12 0h2M4.3 4.3l1.4 1.4m8.6 8.6 1.4 1.4m0-11.4-1.4 1.4m-8.6 8.6-1.4 1.4"/></svg>
+        </button>
+        <button type="button" data-theme-button="dark" data-i18n-label="themeDark" title="다크" aria-label="다크" class="cursor-pointer rounded-full px-2.5 py-1 text-ink-mute transition aria-pressed:bg-surface aria-pressed:text-ink aria-pressed:shadow-sm">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7Z"/></svg>
+        </button>
       </div>
-      <div class="flex flex-col gap-1.5">
-        <label for="category-select" id="lbl-category" class="text-xs font-semibold tracking-wide text-slate-400">플러그인 대분류</label>
-        <select
-          id="category-select"
-          class="rounded-xl border border-purple-500/25 bg-u4aSurface px-3.5 py-2.5 text-sm text-slate-100 outline-none transition focus:border-cyan-400"
-        ></select>
+      <div class="flex rounded-full bg-sunken p-0.5" role="group" aria-label="Language">
+        <button type="button" data-lang="ko" class="cursor-pointer rounded-full px-3 py-1 text-xs font-medium text-ink-mute transition aria-pressed:bg-surface aria-pressed:text-ink aria-pressed:shadow-sm">한국어</button>
+        <button type="button" data-lang="en" class="cursor-pointer rounded-full px-3 py-1 text-xs font-medium text-ink-mute transition aria-pressed:bg-surface aria-pressed:text-ink aria-pressed:shadow-sm">English</button>
       </div>
-      <div class="flex flex-col gap-1.5">
-        <label for="version-select" id="lbl-version" class="text-xs font-semibold tracking-wide text-slate-400">버전</label>
-        <select
-          id="version-select"
-          class="rounded-xl border border-purple-500/25 bg-u4aSurface px-3.5 py-2.5 text-sm text-slate-100 outline-none transition focus:border-cyan-400"
-        ></select>
+      <a href="https://github.com/u4aide/u4a-ws-plugins/releases" target="_blank" rel="noopener" class="rounded-full px-3 py-1.5 text-xs font-medium text-ink-mute transition hover:bg-sunken hover:text-ink">
+        <span data-i18n="releases">전체 릴리즈</span> ↗
+      </a>
+    </div>
+  </header>
+
+  <!-- 아래 고정 푸터에 가려지지 않게 pb-32 를 둔다 -->
+  <div class="mx-auto max-w-3xl px-5 pb-32">
+
+    <section class="pt-10 pb-8 text-center sm:pt-16">
+      <h1 data-i18n="heading" class="font-serif text-3xl tracking-tight text-balance sm:text-4xl">어떤 플러그인이 필요하세요?</h1>
+      <p data-i18n="subtitle" class="mt-3 text-sm text-balance text-ink-mute">U4A Workspace 공식 로컬 AI 및 확장 플러그인 다운로드 포털</p>
+    </section>
+
+    <!-- 검색과 필터를 입력창 하나로 묶는다 -->
+    <div class="rounded-3xl border border-line bg-surface p-3 shadow-xl shadow-black/5 transition focus-within:border-line-strong">
+      <label for="search-input" data-i18n="search" class="sr-only">플러그인 검색</label>
+      <input id="search-input" type="search" data-i18n-placeholder="searchPh" placeholder="이름, 모델, 기능 검색..." autocomplete="off" class="w-full bg-transparent px-2 py-2 text-base text-ink outline-none placeholder:text-ink-mute" />
+
+      <div class="mt-2 flex flex-wrap items-center gap-2">
+        <label for="category-select" data-i18n="category" class="sr-only">플러그인 대분류</label>
+        <select id="category-select" class="dropdown max-w-full"></select>
+
+        <label for="version-select" data-i18n="version" class="sr-only">버전</label>
+        <select id="version-select" class="dropdown"></select>
+
+        <span id="result-count" aria-live="polite" class="ml-auto px-2 text-xs text-ink-mute"></span>
       </div>
     </div>
 
-    <!-- Plugin Groups -->
-    <main id="plugin-root">
-      <div class="rounded-2xl border border-dashed border-purple-500/25 bg-u4aSurface py-12 text-center text-sm text-slate-400">
-        Loading plugins...
-      </div>
+    <p data-i18n="notice" class="mx-auto mt-4 max-w-xl text-center text-xs leading-relaxed text-ink-mute">
+      모든 플러그인은 별도 Python·npm 설치 없이 Windows 설치 파일(.exe) 실행만으로 설치되며, 데이터는 로컬 PC 내부에서만 처리됩니다. 설치 전 U4A Workspace를 종료해 주세요.
+    </p>
+
+    <main id="plugin-root" class="mt-10">
+      <p class="py-12 text-center text-sm text-ink-mute">Loading plugins...</p>
     </main>
-
-    <!-- Fixed Footer -->
   </div>
 
-  <footer class="fixed inset-x-0 bottom-0 z-40 border-t border-purple-500/20 bg-u4aBg/85 backdrop-blur-md">
-    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-3.5 text-xs text-slate-400">
-      <div id="footer-copy" class="font-medium text-slate-400">© INFOCG · U4A Solution RnD</div>
-      <div class="flex flex-wrap items-center gap-2">
-        <a id="lnk-infocg" href="https://infocg.co.kr/" target="_blank" rel="noopener" class="text-cyan-400 transition hover:text-cyan-300">INFOCG 홈페이지</a>
-        <span class="text-slate-600">·</span>
-        <a id="lnk-u4a" href="https://www.u4ainfo.com/ko/index.html" target="_blank" rel="noopener" class="text-cyan-400 transition hover:text-cyan-300">U4A 공식 사이트</a>
-        <span class="text-slate-600">·</span>
-        <a id="lnk-repo" href="https://github.com/u4aide/u4a-ws-plugins" target="_blank" rel="noopener" class="text-cyan-400 transition hover:text-cyan-300">GitHub Repository</a>
-        <span class="text-slate-600">·</span>
-        <a href="./manifest.json" target="_blank" rel="noopener" class="text-cyan-400 transition hover:text-cyan-300">manifest.json</a>
-      </div>
+  <footer class="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-page/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-2 px-5 py-3 text-xs text-ink-mute">
+      <div>© INFOCG · U4A Solution RnD</div>
+      <nav class="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <a href="https://infocg.co.kr/" target="_blank" rel="noopener" data-i18n="infocg" class="transition hover:text-ink">INFOCG 홈페이지</a>
+        <a href="https://www.u4ainfo.com/ko/index.html" target="_blank" rel="noopener" data-i18n="u4aSite" class="transition hover:text-ink">U4A 공식 사이트</a>
+        <a href="https://github.com/u4aide/u4a-ws-plugins" target="_blank" rel="noopener" class="transition hover:text-ink">GitHub Repository</a>
+        <a href="./manifest.json" target="_blank" rel="noopener" class="transition hover:text-ink">manifest.json</a>
+      </nav>
     </div>
   </footer>
 
-  <script>
-    const I18N = {
-      ko: {
-        subtitle: "U4A Workspace 공식 로컬 AI 및 확장 플러그인 다운로드 포털",
-        infocg: "INFOCG 홈페이지",
-        u4aSite: "U4A 공식 사이트",
-        releases: "전체 릴리즈",
-        notice: "💡 모든 플러그인은 별도 Python·npm 설치 없이 Windows 설치 파일(.exe) 실행만으로 설치되며, 데이터는 로컬 PC 내부에서만 처리됩니다. 설치 전 U4A Workspace를 종료해 주세요.",
-        search: "플러그인 검색",
-        searchPh: "이름, 모델, 기능 검색...",
-        category: "플러그인 대분류",
-        version: "버전",
-        allCategories: "전체 대분류",
-        allVersions: "전체 버전",
-        download: "다운로드 (.exe)",
-        empty: "조건에 맞는 플러그인이 없습니다.",
-        ramMin: "최소 RAM",
-        ramRec: "권장 RAM",
-        disk: "여유공간",
-        gpuRec: "권장 GPU",
-        cpuOnly: "CPU 전용 가능",
-        license: "라이선스",
-        categories: {
-          translator: "로컬 영한 번역 플러그인",
-          summarizer: "로컬 문서 요약 플러그인",
-          assistant: "코드 보조 플러그인"
-        },
-        tiers: {
-          light: "⚡ 경량",
-          standard: "✨ 고품질",
-          high: "🚀 최고사양"
-        }
-      },
-      en: {
-        subtitle: "Official Local AI & Extension Plugin Download Portal for U4A Workspace",
-        infocg: "INFOCG Website",
-        u4aSite: "U4A Official",
-        releases: "All Releases",
-        notice: "💡 All plugins are self-contained Windows installers (.exe) requiring no Python or npm. All processing stays 100% local on your PC. Please close U4A Workspace before installing.",
-        search: "Search Plugins",
-        searchPh: "Search by name, model, or feature...",
-        category: "Category",
-        version: "Version",
-        allCategories: "All Categories",
-        allVersions: "All Versions",
-        download: "Download (.exe)",
-        empty: "No plugins match your filter.",
-        ramMin: "Min RAM",
-        ramRec: "Rec RAM",
-        disk: "Disk",
-        gpuRec: "Rec GPU",
-        cpuOnly: "CPU Supported",
-        license: "License",
-        categories: {
-          translator: "Local EN→KO Translator Plugins",
-          summarizer: "Local Document Summarizer Plugins",
-          assistant: "Code Assistant Plugins"
-        },
-        tiers: {
-          light: "⚡ Light",
-          standard: "✨ High Quality",
-          high: "🚀 Pro"
-        }
-      }
-    };
-
-    let lang = "ko";
-    let manifestData = null;
-
-    const elRoot = document.getElementById("plugin-root");
-    const elSearch = document.getElementById("search-input");
-    const elCategory = document.getElementById("category-select");
-    const elVersion = document.getElementById("version-select");
-
-    const ACTIVE_LANG_CLS = "bg-gradient-to-br from-fuchsia-500 to-sky-600 text-white";
-    const INACTIVE_LANG_CLS = "bg-transparent text-slate-400 hover:text-slate-200";
-
-    function formatSize(mb) {
-      if (!mb) return "";
-      return mb >= 1000 ? `${(mb / 1024).toFixed(2)} GB` : `${Math.round(mb)} MB`;
-    }
-
-    function getCategoryLabel(cat, plugins) {
-      const t = I18N[lang];
-      const match = plugins.find((p) => p.category === cat && p.categoryLabel);
-      if (match && match.categoryLabel) {
-        return match.categoryLabel[lang] || match.categoryLabel.en || match.categoryLabel.ko || cat;
-      }
-      return (t.categories && t.categories[cat]) || cat;
-    }
-
-    function getPluginVersions(p) {
-      if (Array.isArray(p.versions) && p.versions.length > 0) return p.versions;
-      return [{
-        version: p.version,
-        releasedAt: p.releasedAt || "",
-        notes: p.notes || null,
-        comingSoon: Boolean(p.comingSoon),
-        download: p.download || {}
-      }];
-    }
-
-    function populateVersionFilter() {
-      const t = I18N[lang];
-      const plugins = (manifestData && manifestData.plugins) || [];
-      const catFilter = elCategory.value || "all";
-      const scoped = catFilter === "all"
-        ? plugins
-        : plugins.filter((p) => p.category === catFilter);
-
-      const curVer = elVersion.value || "all";
-      const verSet = new Set();
-      for (const p of scoped) {
-        for (const v of getPluginVersions(p)) {
-          if (v.version) verSet.add(v.version);
-        }
-      }
-      const vers = Array.from(verSet).sort((a, b) => b.localeCompare(a, undefined, { numeric: true }));
-      elVersion.innerHTML = `<option value="all">${t.allVersions}</option>` +
-        vers.map((v) => `<option value="${v}">v${v}</option>`).join("");
-      elVersion.value = vers.includes(curVer) ? curVer : "all";
-    }
-
-    function populateFilters() {
-      const t = I18N[lang];
-      const plugins = (manifestData && manifestData.plugins) || [];
-
-      const curCat = elCategory.value || "all";
-      const cats = Array.from(new Set(plugins.map((p) => p.category)));
-      elCategory.innerHTML = `<option value="all">${t.allCategories}</option>` +
-        cats.map((c) => `<option value="${c}">🧩 ${getCategoryLabel(c, plugins)}</option>`).join("");
-      elCategory.value = cats.includes(curCat) ? curCat : "all";
-
-      populateVersionFilter();
-    }
-
-    function applyStaticText() {
-      const t = I18N[lang];
-      document.documentElement.lang = lang;
-      document.getElementById("subtitle").textContent = t.subtitle;
-      document.getElementById("lnk-infocg").textContent = t.infocg;
-      document.getElementById("lnk-u4a").textContent = t.u4aSite;
-      document.getElementById("lbl-releases").textContent = t.releases;
-      document.getElementById("notice-text").textContent = t.notice;
-      document.getElementById("lbl-search").textContent = t.search;
-      elSearch.placeholder = t.searchPh;
-      document.getElementById("lbl-category").textContent = t.category;
-      document.getElementById("lbl-version").textContent = t.version;
-
-      const btnKo = document.getElementById("btn-ko");
-      const btnEn = document.getElementById("btn-en");
-      btnKo.className = `cursor-pointer px-3.5 py-2 text-xs font-semibold transition-all ${lang === "ko" ? ACTIVE_LANG_CLS : INACTIVE_LANG_CLS}`;
-      btnEn.className = `cursor-pointer px-3.5 py-2 text-xs font-semibold transition-all ${lang === "en" ? ACTIVE_LANG_CLS : INACTIVE_LANG_CLS}`;
-    }
-
-    function buildActionBtnHtml(v, p, dl, t) {
-      if (v.comingSoon || p.comingSoon || !dl.url) {
-        return `<span data-role="dl-btn" class="inline-flex cursor-default items-center gap-1.5 rounded-xl border border-slate-400/25 bg-slate-400/10 px-4 py-2 text-xs font-semibold text-slate-400">${lang === "ko" ? "🚧 준비 중 (테스트)" : "🚧 Coming Soon (Sample)"}</span>`;
-      }
-      return `<a data-role="dl-btn" href="${dl.url}" rel="noopener" class="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-br from-cyan-400 to-sky-600 px-4 py-2.5 text-sm font-bold text-slate-950 transition hover:-translate-y-0.5 hover:opacity-95">⬇ ${t.download}</a>`;
-    }
-
-    function render() {
-      const t = I18N[lang];
-      const plugins = (manifestData && manifestData.plugins) || [];
-      const q = elSearch.value.trim().toLowerCase();
-      const catFilter = elCategory.value;
-      const verFilter = elVersion.value;
-
-      const filtered = plugins.filter((p) => {
-        if (catFilter !== "all" && p.category !== catFilter) return false;
-        if (verFilter !== "all") {
-          const hasVer = getPluginVersions(p).some((v) => v.version === verFilter);
-          if (!hasVer) return false;
-        }
-        if (q) {
-          const hay = [
-            p.id,
-            p.category,
-            p.label && p.label.ko,
-            p.label && p.label.en,
-            p.description && p.description.ko,
-            p.description && p.description.en
-          ].filter(Boolean).join(" ").toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        return true;
-      });
-
-      if (filtered.length === 0) {
-        elRoot.innerHTML = `<div class="rounded-2xl border border-dashed border-purple-500/25 bg-u4aSurface py-12 text-center text-sm text-slate-400">${t.empty}</div>`;
-        return;
-      }
-
-      const grouped = new Map();
-      for (const p of filtered) {
-        if (!grouped.has(p.category)) grouped.set(p.category, []);
-        grouped.get(p.category).push(p);
-      }
-
-      let html = "";
-      for (const [cat, items] of grouped.entries()) {
-        const catName = getCategoryLabel(cat, plugins);
-        html += `
-          <details class="category-panel mb-6 overflow-hidden rounded-2xl border border-purple-500/25 bg-u4aSurface/60 shadow-xl shadow-black/25" open>
-            <summary class="flex cursor-pointer list-none items-center justify-between border-b border-purple-500/20 bg-gradient-to-r from-purple-500/15 to-cyan-400/5 px-5 py-4 select-none transition hover:from-purple-500/20 hover:to-cyan-400/10">
-              <div class="flex items-center gap-2.5 text-base font-bold text-slate-50">
-                <span>🧩</span><span>${catName}</span>
-              </div>
-              <div class="flex items-center gap-2.5">
-                <span class="rounded-full border border-purple-500/30 bg-slate-900/70 px-2.5 py-0.5 text-xs font-bold text-slate-200">${items.length}</span>
-                <span class="category-chevron text-sm text-slate-400 transition-transform duration-200">▾</span>
-              </div>
-            </summary>
-            <div class="p-5">
-              <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
-                ${items.map((p) => renderCard(p, t, verFilter)).join("")}
-              </div>
-            </div>
-          </details>
-        `;
-      }
-      elRoot.innerHTML = html;
-    }
-
-    function renderCard(p, t, forcedVer) {
-      const title = (p.label && (p.label[lang] || p.label.en || p.label.ko)) || p.id;
-      const desc = (p.description && (p.description[lang] || p.description.en || p.description.ko)) || "";
-      const tierText = (t.tiers && t.tiers[p.tier]) || p.tier || "";
-      const tierCls = p.tier === "light"
-        ? "bg-sky-400/15 text-sky-300"
-        : "bg-fuchsia-500/15 text-fuchsia-300";
-      const req = p.requirements || {};
-      const versions = getPluginVersions(p);
-      const selectedIdx = forcedVer && forcedVer !== "all"
-        ? Math.max(0, versions.findIndex((v) => v.version === forcedVer))
-        : 0;
-      const activeVer = versions[selectedIdx] || versions[0];
-      const dl = activeVer.download || {};
-      const noteText = activeVer.notes ? (activeVer.notes[lang] || activeVer.notes.ko || activeVer.notes.en || "") : "";
-
-      const specPills = [];
-      if (req.os) specPills.push(req.os);
-      if (req.minRamGb) specPills.push(`${t.ramMin} ${req.minRamGb}GB+`);
-      if (req.recommendedRamGb) specPills.push(`${t.ramRec} ${req.recommendedRamGb}GB+`);
-      if (req.diskSpaceMb) specPills.push(`${t.disk} ${formatSize(req.diskSpaceMb)}+`);
-      if (req.recommendedGpu) specPills.push(`${t.gpuRec}: ${req.recommendedGpu}`);
-      else specPills.push(t.cpuOnly);
-
-      const verOptions = versions.map((v, idx) => {
-        const suffix = idx === 0 ? (lang === "ko" ? " (최신)" : " (Latest)") : "";
-        return `<option value="${idx}" ${idx === selectedIdx ? "selected" : ""}>v${v.version}${suffix}</option>`;
-      }).join("");
-
-      return `
-        <article data-plugin-id="${p.id}" class="flex flex-col gap-3.5 rounded-2xl border border-purple-500/20 bg-u4aSurface p-5 transition duration-200 hover:-translate-y-0.5 hover:border-cyan-400/55 hover:shadow-[0_12px_32px_rgba(2,132,199,0.14)]">
-          <div class="flex items-start justify-between gap-2.5">
-            <h3 class="text-base font-bold text-white">${title}</h3>
-            <div class="flex shrink-0 items-center gap-1.5">
-              ${tierText ? `<span class="rounded-full px-2.5 py-0.5 text-xs font-bold ${tierCls}">${tierText}</span>` : ""}
-              <span data-role="ver-badge" class="rounded-full border border-white/15 bg-white/10 px-2.5 py-0.5 text-xs font-bold text-slate-200">v${activeVer.version}</span>
-            </div>
-          </div>
-
-          <p class="text-sm text-slate-300">${desc}</p>
-
-          <div data-role="ver-note" class="rounded-lg border-l-2 border-cyan-400 bg-cyan-400/10 px-3 py-1.5 text-xs text-cyan-200 ${noteText ? "" : "hidden"}">
-            ${noteText ? `📌 ${noteText}` : ""}
-          </div>
-
-          <div class="flex flex-wrap gap-2">
-            ${specPills.map((s) => `<span class="rounded-lg border border-slate-400/20 bg-u4aSurface2 px-2.5 py-1 text-xs text-slate-300">${s}</span>`).join("")}
-          </div>
-
-          <div class="mt-auto flex flex-wrap items-center justify-between gap-2.5 border-t border-slate-400/15 pt-3.5">
-            <div data-role="meta" class="text-xs text-slate-400">
-              ${t.license}: ${p.license || "-"}${dl.sizeMb ? " · " + formatSize(dl.sizeMb) : ""}
-            </div>
-            <div class="flex flex-wrap items-center gap-2">
-              ${versions.length > 1 ? `<select data-plugin-id="${p.id}" aria-label="Select version" class="card-ver-select cursor-pointer rounded-lg border border-cyan-400/35 bg-cyan-400/10 px-2.5 py-2 text-xs font-semibold text-sky-100 outline-none focus:border-cyan-400">${verOptions}</select>` : ""}
-              ${buildActionBtnHtml(activeVer, p, dl, t)}
-            </div>
-          </div>
-        </article>
-      `;
-    }
-
-    elRoot.addEventListener("change", (e) => {
-      const sel = e.target.closest(".card-ver-select");
-      if (!sel) return;
-      const pluginId = sel.getAttribute("data-plugin-id");
-      const idx = Number(sel.value) || 0;
-      const plugins = (manifestData && manifestData.plugins) || [];
-      const p = plugins.find((x) => x.id === pluginId);
-      if (!p) return;
-
-      const t = I18N[lang];
-      const versions = getPluginVersions(p);
-      const v = versions[idx] || versions[0];
-      const dl = v.download || {};
-      const card = sel.closest("article");
-      if (!card) return;
-
-      const badge = card.querySelector('[data-role="ver-badge"]');
-      if (badge) badge.textContent = `v${v.version}`;
-
-      const noteEl = card.querySelector('[data-role="ver-note"]');
-      const noteText = v.notes ? (v.notes[lang] || v.notes.ko || v.notes.en || "") : "";
-      if (noteEl) {
-        if (noteText) {
-          noteEl.textContent = `📌 ${noteText}`;
-          noteEl.classList.remove("hidden");
-        } else {
-          noteEl.classList.add("hidden");
-        }
-      }
-
-      const meta = card.querySelector('[data-role="meta"]');
-      if (meta) meta.textContent = `${t.license}: ${p.license || "-"}${dl.sizeMb ? " · " + formatSize(dl.sizeMb) : ""}`;
-
-      const oldBtn = card.querySelector('[data-role="dl-btn"]');
-      if (oldBtn) {
-        const wrapper = document.createElement("div");
-        wrapper.innerHTML = buildActionBtnHtml(v, p, dl, t);
-        oldBtn.replaceWith(wrapper.firstElementChild);
-      }
-    });
-
-    function getLangFromUrl() {
-      const p = new URLSearchParams(window.location.search).get("lang");
-      return p && p.toLowerCase() === "en" ? "en" : "ko";
-    }
-
-    function setLanguage(nextLang, syncUrl = true) {
-      lang = nextLang === "en" ? "en" : "ko";
-      if (syncUrl && window.history && typeof window.history.replaceState === "function") {
-        const u = new URL(window.location.href);
-        u.searchParams.set("lang", lang);
-        window.history.replaceState(null, "", u.toString());
-      }
-      applyStaticText();
-      if (manifestData) {
-        populateFilters();
-        render();
-      }
-    }
-
-    async function boot() {
-      lang = getLangFromUrl();
-      applyStaticText();
-      try {
-        const res = await fetch("./manifest.json", { cache: "no-cache" });
-        manifestData = await res.json();
-        populateFilters();
-        render();
-      } catch (err) {
-        elRoot.innerHTML = `<div class="rounded-2xl border border-dashed border-purple-500/25 bg-u4aSurface py-12 text-center text-sm text-slate-400">Failed to load manifest.json (${err.message})</div>`;
-      }
-    }
-
-    document.getElementById("btn-ko").addEventListener("click", () => setLanguage("ko", true));
-    document.getElementById("btn-en").addEventListener("click", () => setLanguage("en", true));
-    window.addEventListener("popstate", () => setLanguage(getLangFromUrl(), false));
-
-    elSearch.addEventListener("input", render);
-    elCategory.addEventListener("change", () => {
-      populateVersionFilter();
-      render();
-    });
-    elVersion.addEventListener("change", render);
-
-    boot();
-  </script>
+  <script src="./assets/app.js"></script>
 </body>
 </html>
