@@ -17,19 +17,17 @@ PC 사양과 용도에 맞춰 원하는 플러그인을 선택 설치하세요. 
 | **✨ 고품질 번역 (Hy-MT2)** | SAP Help · 기술 문서 · 용어집 대응 *(최소 RAM 8GB / 권장 GPU 2GB+)* | `v4.0.0`<br>1.1 GB | [**다운로드 (.exe)**](https://github.com/u4aide/u4a-ws-plugins/releases/download/translator-hymt2-v4.0.0/U4A-WS-PRD-En2Ko-HyMT2-Plugin-Setup-v4.0.0.exe) |
 
 <details>
-<summary><b>📌 번역 플러그인 상세 사양 및 설치 폴더 보기</b></summary>
+<summary><b>📌 번역 플러그인 상세 사양 보기</b></summary>
 
 <br>
 
-- **경량 번역 (OPUS-MT)** — `u4a-en2ko-translator`
+- **경량 번역 (OPUS-MT)**
   - **최소 사양**: Windows 10/11 64-bit, RAM 4GB+, 여유공간 500MB+
   - **엔진/모델**: `onnxruntime-node` + `Helsinki-NLP/opus-mt-tc-big-en-ko` (INT8)
-  - **설치 경로**: `%APPDATA%\com.u4a.ws\plugins\local-llms\translator\u4a-en2ko-translator`
-- **고품질 번역 (Hy-MT2)** — `u4a-en2ko-translator-hymt2`
+- **고품질 번역 (Hy-MT2)**
   - **최소 사양**: Windows 10/11 64-bit, RAM 8GB+, 여유공간 1.5GB+ *(외장 GPU 없어도 CPU 자동 폴백)*
   - **권장 사양**: RAM 16GB+, Vulkan 지원 GPU (NVIDIA / AMD / Intel, VRAM 2GB+)
   - **엔진/모델**: `llama.cpp` (Vulkan/CPU) + `tencent/Hy-MT2-1.8B` (Q4_K_M)
-  - **설치 경로**: `%APPDATA%\com.u4a.ws\plugins\local-llms\translator\u4a-en2ko-translator-hymt2`
 
 </details>
 
@@ -48,7 +46,7 @@ PC 사양과 용도에 맞춰 원하는 플러그인을 선택 설치하세요. 
 ## 📂 설치 안내
 
 1. 위 목록에서 원하는 플러그인의 **다운로드 (.exe)** 를 클릭해 설치 파일을 받습니다.
-2. **U4A Workspace를 종료**한 상태에서 `.exe`를 실행하면 각 플러그인별 지정 경로에 자동 설치됩니다. *(상세 경로는 각 플러그인 상세 보기 및 설치 화면에서 확인 가능)*
+2. **U4A Workspace를 종료**한 상태에서 `.exe`를 실행해 설치합니다.
 3. 이전 버전이 필요하면 [**Releases**](https://github.com/u4aide/u4a-ws-plugins/releases) 페이지에서 태그별로 내려받을 수 있습니다.
 
 ---
