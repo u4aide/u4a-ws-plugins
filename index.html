@@ -476,9 +476,6 @@
           <button id="btn-ko" class="active" type="button">한국어</button>
           <button id="btn-en" type="button">English</button>
         </div>
-        <a class="gh-link" href="https://github.com/u4aide/u4a-ws-plugins" target="_blank" rel="noopener">
-          <span id="lbl-github">GitHub 홈</span> ↗
-        </a>
         <a class="gh-link" href="https://github.com/u4aide/u4a-ws-plugins/releases" target="_blank" rel="noopener">
           <span id="lbl-releases">전체 릴리즈</span> ↗
         </a>
@@ -509,10 +506,12 @@
     </main>
 
     <footer>
-      <div id="footer-copy">U4A Solution RnD · INFOCG</div>
-      <div>
-        <a href="./manifest.json" target="_blank" rel="noopener">manifest.json</a> ·
-        <a href="https://github.com/u4aide/u4a-ws-plugins" target="_blank" rel="noopener">GitHub Repository</a>
+      <div id="footer-copy">© INFOCG · U4A Solution RnD</div>
+      <div class="footer-links">
+        <a id="lnk-infocg" href="https://infocg.co.kr/" target="_blank" rel="noopener">INFOCG 홈페이지</a> ·
+        <a id="lnk-u4a" href="https://www.u4ainfo.com/ko/index.html" target="_blank" rel="noopener">U4A 공식 사이트</a> ·
+        <a id="lnk-repo" href="https://github.com/u4aide/u4a-ws-plugins" target="_blank" rel="noopener">GitHub Repository</a> ·
+        <a href="./manifest.json" target="_blank" rel="noopener">manifest.json</a>
       </div>
     </footer>
   </div>
@@ -521,7 +520,8 @@
     const I18N = {
       ko: {
         subtitle: "U4A Workspace 공식 로컬 AI 및 확장 플러그인 다운로드 포털",
-        githubHome: "GitHub 홈",
+        infocg: "INFOCG 홈페이지",
+        u4aSite: "U4A 공식 사이트",
         releases: "전체 릴리즈",
         notice: "💡 모든 플러그인은 별도 Python·npm 설치 없이 Windows 설치 파일(.exe) 실행만으로 설치되며, 데이터는 로컬 PC 내부에서만 처리됩니다. 설치 전 U4A Workspace를 종료해 주세요.",
         search: "플러그인 검색",
@@ -551,7 +551,8 @@
       },
       en: {
         subtitle: "Official Local AI & Extension Plugin Download Portal for U4A Workspace",
-        githubHome: "GitHub Home",
+        infocg: "INFOCG Website",
+        u4aSite: "U4A Official",
         releases: "All Releases",
         notice: "💡 All plugins are self-contained Windows installers (.exe) requiring no Python or npm. All processing stays 100% local on your PC. Please close U4A Workspace before installing.",
         search: "Search Plugins",
@@ -653,7 +654,8 @@
       const t = I18N[lang];
       document.documentElement.lang = lang;
       document.getElementById("subtitle").textContent = t.subtitle;
-      document.getElementById("lbl-github").textContent = t.githubHome;
+      document.getElementById("lnk-infocg").textContent = t.infocg;
+      document.getElementById("lnk-u4a").textContent = t.u4aSite;
       document.getElementById("lbl-releases").textContent = t.releases;
       document.getElementById("notice-text").textContent = t.notice;
       document.getElementById("lbl-search").textContent = t.search;
