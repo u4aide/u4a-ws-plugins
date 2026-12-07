@@ -294,9 +294,8 @@ function renderCard(plugin, selectedIndex) {
         `<option value="${i}" ${i === index ? "selected" : ""}>v${v.version}${i === 0 ? ` (${text.latest})` : ""}</option>`
     ).join("");
 
-    let versionSelect = versionList.length > 1
-        ? `<select aria-label="${text.version}" class="card-version-select dropdown h-9 rounded-xl">${versionOptions}</select>`
-        : "";
+    // 2026-12-07 사용자 지시: 버전이 하나뿐이어도 항상 보여 준다 (앞으로 버전이 쌓인다)
+    let versionSelect = `<select aria-label="${text.version}" class="card-version-select dropdown h-9 rounded-xl">${versionOptions}</select>`;
 
     return `
         <article data-plugin-id="${plugin.id}" class="flex flex-col rounded-2xl border border-line bg-surface p-5 transition hover:border-line-strong hover:shadow-xl hover:shadow-black/5">
