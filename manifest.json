@@ -122,7 +122,7 @@
         "en": "Local EN→KO Translator Plugins"
       },
       "direction": "en->ko",
-      "version": "4.1.0",
+      "version": "4.3.0",
       "tier": "high",
       "comingSoon": true,
       "label": {
@@ -130,8 +130,8 @@
         "en": "Pro Translator (Qwen3-4B · Test Sample)"
       },
       "description": {
-        "ko": "같은 대분류 내 3~4개 카드 배치 확인용 테스트 샘플 항목입니다.",
-        "en": "Test sample card to preview 3-4 cards layout inside one category group."
+        "ko": "같은 대분류 내 다중 버전 카드 배치 확인용 테스트 샘플 항목입니다.",
+        "en": "Test sample card to preview multi-version cards inside one category group."
       },
       "requirements": {
         "os": "Windows 10/11 64-bit",
@@ -139,7 +139,26 @@
         "diskSpaceMb": 3000,
         "recommendedGpu": "Vulkan GPU (VRAM 4GB+)"
       },
-      "download": { "fileName": "", "sizeMb": 2560, "url": "" },
+      "versions": [
+        {
+          "version": "4.3.0",
+          "comingSoon": true,
+          "notes": { "ko": "[테스트] 긴 ABAP 문맥 8K 토큰 확장", "en": "[Sample] Extended 8K context for long ABAP docs" },
+          "download": { "fileName": "", "sizeMb": 2590, "url": "" }
+        },
+        {
+          "version": "4.2.0",
+          "comingSoon": true,
+          "notes": { "ko": "[테스트] Vulkan GPU 메모리 15% 절감", "en": "[Sample] 15% lower Vulkan GPU VRAM usage" },
+          "download": { "fileName": "", "sizeMb": 2560, "url": "" }
+        },
+        {
+          "version": "4.1.0",
+          "comingSoon": true,
+          "notes": { "ko": "[테스트] Qwen3-4B 초기 샘플", "en": "[Sample] Initial Qwen3-4B preview" },
+          "download": { "fileName": "", "sizeMb": 2540, "url": "" }
+        }
+      ],
       "license": "Apache-2.0"
     },
     {
@@ -150,7 +169,7 @@
         "en": "Local EN→KO Translator Plugins"
       },
       "direction": "ko->en",
-      "version": "4.0.0",
+      "version": "4.2.0",
       "tier": "light",
       "comingSoon": true,
       "label": {
@@ -158,8 +177,8 @@
         "en": "KO→EN Translator (Test Sample)"
       },
       "description": {
-        "ko": "같은 대분류 내 2×2 그리드 균형 확인용 테스트 샘플 항목입니다.",
-        "en": "Test sample card to verify 2x2 grid balance inside a category panel."
+        "ko": "같은 대분류 내 2×2 그리드 및 버전 전환 확인용 테스트 샘플 항목입니다.",
+        "en": "Test sample card to verify 2x2 grid & version switching inside a category panel."
       },
       "requirements": {
         "os": "Windows 10/11 64-bit",
@@ -167,7 +186,20 @@
         "diskSpaceMb": 500,
         "gpuRequired": false
       },
-      "download": { "fileName": "", "sizeMb": 340, "url": "" },
+      "versions": [
+        {
+          "version": "4.2.0",
+          "comingSoon": true,
+          "notes": { "ko": "[테스트] 영문 SAP UI 라벨 번역 정확도 향상", "en": "[Sample] Improved English SAP UI label accuracy" },
+          "download": { "fileName": "", "sizeMb": 342, "url": "" }
+        },
+        {
+          "version": "4.0.0",
+          "comingSoon": true,
+          "notes": { "ko": "[테스트] KO→EN 초기 샘플", "en": "[Sample] Initial KO->EN preview" },
+          "download": { "fileName": "", "sizeMb": 340, "url": "" }
+        }
+      ],
       "license": "CC-BY-4.0"
     },
     {
