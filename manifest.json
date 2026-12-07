@@ -60,6 +60,39 @@
         "url": "https://github.com/u4aide/u4a-ws-plugins/releases/download/translator-hymt2-v4.0.0/U4A-WS-PRD-En2Ko-HyMT2-Plugin-Setup-v4.0.0.exe"
       },
       "license": "Apache-2.0"
+    },
+    {
+      "id": "u4a-doc-summarizer-sample",
+      "category": "summarizer",
+      "categoryLabel": {
+        "ko": "로컬 문서 요약 플러그인",
+        "en": "Local Document Summarizer Plugins"
+      },
+      "version": "4.1.0",
+      "tier": "standard",
+      "comingSoon": true,
+      "label": {
+        "ko": "SAP 문서 요약 (테스트 샘플)",
+        "en": "SAP Doc Summarizer (Test Sample)"
+      },
+      "description": {
+        "ko": "다중 카테고리 및 버전 필터 표시 확인용 테스트 샘플 항목입니다.",
+        "en": "Sample test item to preview multi-category and version filter layout."
+      },
+      "requirements": {
+        "os": "Windows 10/11 64-bit",
+        "minRamGb": 8,
+        "recommendedRamGb": 16,
+        "diskSpaceMb": 1800,
+        "gpuRequired": false,
+        "recommendedGpu": "Vulkan GPU (VRAM 4GB+)"
+      },
+      "download": {
+        "fileName": "",
+        "sizeMb": 1250,
+        "url": ""
+      },
+      "license": "Apache-2.0"
     }
   ]
 }

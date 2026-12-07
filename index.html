@@ -142,7 +142,7 @@
     /* Filter Toolbar */
     .toolbar {
       display: grid;
-      grid-template-columns: 1fr 200px 170px;
+      grid-template-columns: minmax(200px, 1fr) minmax(270px, 320px) 150px;
       gap: 12px;
       margin-bottom: 26px;
     }
@@ -335,6 +335,20 @@
       transform: translateY(-1px);
     }
 
+    .btn-disabled {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(148, 163, 184, 0.14);
+      color: var(--muted);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 9px 16px;
+      border-radius: 10px;
+      cursor: default;
+    }
+
     .empty {
       text-align: center;
       padding: 48px 20px;
@@ -490,6 +504,15 @@
       return mb >= 1000 ? `${(mb / 1024).toFixed(2)} GB` : `${Math.round(mb)} MB`;
     }
 
+    function getCategoryLabel(cat, plugins) {
+      const t = I18N[lang];
+      const match = plugins.find((p) => p.category === cat && p.categoryLabel);
+      if (match && match.categoryLabel) {
+        return match.categoryLabel[lang] || match.categoryLabel.en || match.categoryLabel.ko || cat;
+      }
+      return (t.categories && t.categories[cat]) || cat;
+    }
+
     function populateFilters() {
       const t = I18N[lang];
       const plugins = (manifestData && manifestData.plugins) || [];
@@ -497,7 +520,7 @@
       const curCat = elCategory.value || "all";
       const cats = Array.from(new Set(plugins.map((p) => p.category)));
       elCategory.innerHTML = `<option value="all">${t.allCategories}</option>` +
-        cats.map((c) => `<option value="${c}">🧩 ${t.categories[c] || c}</option>`).join("");
+        cats.map((c) => `<option value="${c}">🧩 ${getCategoryLabel(c, plugins)}</option>`).join("");
       elCategory.value = cats.includes(curCat) ? curCat : "all";
 
       const curVer = elVersion.value || "all";
@@ -558,7 +581,7 @@
 
       let html = "";
       for (const [cat, items] of grouped.entries()) {
-        const catName = t.categories[cat] || cat;
+        const catName = getCategoryLabel(cat, plugins);
         html += `
           <section class="category-section">
             <div class="category-header">
@@ -604,10 +627,12 @@
             ${specPills.map((s) => `<span class="spec-pill">${s}</span>`).join("")}
           </div>
           <div class="card-footer">
-            <div class="meta-small">${t.license}: ${p.license || "-"} · ${formatSize(dl.sizeMb)}</div>
-            <a class="btn-download" href="${dl.url || "#"}" rel="noopener">
-              ⬇ ${t.download}
-            </a>
+            <div class="meta-small">${t.license}: ${p.license || "-"}${dl.sizeMb ? " · " + formatSize(dl.sizeMb) : ""}</div>
+            ${
+              p.comingSoon || !dl.url
+                ? `<span class="btn-disabled">${lang === "ko" ? "🚧 준비 중 (테스트)" : "🚧 Coming Soon (Sample)"}</span>`
+                : `<a class="btn-download" href="${dl.url}" rel="noopener">⬇ ${t.download}</a>`
+            }
           </div>
         </article>
       `;
