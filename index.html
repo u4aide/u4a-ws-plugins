@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>U4A Workspace Plugins — Official Download Portal</title>
+  <link rel="icon" type="image/png" href="./assets/logo.png" />
+  <style>
+    :root {
+      --bg: #0b0a14;
+      --bg-grad: radial-gradient(circle at 15% 10%, rgba(192, 38, 211, 0.16), transparent 40%),
+                 radial-gradient(circle at 85% 15%, rgba(34, 211, 238, 0.14), transparent 38%),
+                 #0b0a14;
+      --surface: #141225;
+      --surface-2: #1c1833;
+      --border: rgba(168, 85, 247, 0.22);
+      --border-hover: rgba(34, 211, 238, 0.55);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent-magenta: #d946ef;
+      --accent-cyan: #22d3ee;
+      --accent-blue: #0284c7;
+      --badge-light-bg: rgba(56, 189, 248, 0.14);
+      --badge-light-fg: #7dd3fc;
+      --badge-pro-bg: rgba(217, 70, 239, 0.16);
+      --badge-pro-fg: #f0abfc;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif;
+      background: var(--bg-grad);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand img {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(192, 38, 211, 0.25);
+    }
+
+    .brand h1 {
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .lang-toggle button {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      padding: 7px 13px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .lang-toggle button.active {
+      background: linear-gradient(135deg, var(--accent-magenta), var(--accent-blue));
+      color: #fff;
+    }
+
+    .gh-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: border-color 0.2s;
+    }
+
+    .gh-link:hover { border-color: var(--accent-cyan); }
+
+    /* Notice strip */
+    .notice {
+      background: rgba(34, 211, 238, 0.08);
+      border: 1px solid rgba(34, 211, 238, 0.24);
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 0.9rem;
+      color: #cffafe;
+      margin-bottom: 24px;
+    }
+
+    /* Filter Toolbar */
+    .toolbar {
+      display: grid;
+      grid-template-columns: 1fr 200px 170px;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    @media (max-width: 720px) {
+      .toolbar { grid-template-columns: 1fr; }
+    }
+
+    .control {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .control label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .control input,
+    .control select {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 13px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .control input:focus,
+    .control select:focus {
+      border-color: var(--accent-cyan);
+    }
+
+    /* Category Section */
+    .category-section {
+      margin-bottom: 32px;
+    }
+
+    .category-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .category-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .category-count {
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    /* Plugin Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(440px, 1fr));
+      gap: 18px;
+    }
+
+    @media (max-width: 520px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-hover);
+      box-shadow: 0 12px 32px rgba(2, 132, 199, 0.14);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .badges {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .badge.version {
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .badge.tier-light {
+      background: var(--badge-light-bg);
+      color: var(--badge-light-fg);
+    }
+
+    .badge.tier-standard {
+      background: var(--badge-pro-bg);
+      color: var(--badge-pro-fg);
+    }
+
+    .card-desc {
+      font-size: 0.92rem;
+      color: #cbd5e1;
+    }
+
+    .specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .spec-pill {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      background: var(--surface-2);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .card-footer {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid rgba(148, 163, 184, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .meta-small {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+      color: #06131f;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 10px 18px;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: opacity 0.18s ease, transform 0.15s ease;
+    }
+
+    .btn-download:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .empty {
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    footer {
+      margin-top: 44px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--accent-cyan);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <img src="./assets/logo.png" alt="U4A Workspace Plugins" />
+        <div>
+          <h1>U4A Workspace Plugins</h1>
+          <p id="subtitle">U4A Workspace 공식 로컬 AI 및 확장 플러그인 다운로드 포털</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button id="btn-ko" class="active" type="button">한국어</button>
+          <button id="btn-en" type="button">English</button>
+        </div>
+        <a class="gh-link" href="https://github.com/u4aide/u4a-ws-plugins/releases" target="_blank" rel="noopener">
+          <span id="lbl-releases">전체 릴리즈</span> ↗
+        </a>
+      </div>
+    </header>
+
+    <div class="notice" id="notice-text">
+      💡 모든 플러그인은 별도 Python·npm 설치 없이 Windows 설치 파일(.exe) 실행만으로 설치되며, 데이터는 로컬 PC 내부에서만 처리됩니다. 설치 전 U4A Workspace를 종료해 주세요.
+    </div>
+
+    <div class="toolbar">
+      <div class="control">
+        <label for="search-input" id="lbl-search">플러그인 검색</label>
+        <input id="search-input" type="search" placeholder="이름, 모델, 기능 검색..." />
+      </div>
+      <div class="control">
+        <label for="category-select" id="lbl-category">플러그인 대분류</label>
+        <select id="category-select"></select>
+      </div>
+      <div class="control">
+        <label for="version-select" id="lbl-version">버전</label>
+        <select id="version-select"></select>
+      </div>
+    </div>
+
+    <main id="plugin-root">
+      <div class="empty">Loading plugins...</div>
+    </main>
+
+    <footer>
+      <div id="footer-copy">U4A Solution RnD · INFOCG</div>
+      <div>
+        <a href="./manifest.json" target="_blank" rel="noopener">manifest.json</a> ·
+        <a href="https://github.com/u4aide/u4a-ws-plugins" target="_blank" rel="noopener">GitHub Repository</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const I18N = {
+      ko: {
+        subtitle: "U4A Workspace 공식 로컬 AI 및 확장 플러그인 다운로드 포털",
+        releases: "전체 릴리즈",
+        notice: "💡 모든 플러그인은 별도 Python·npm 설치 없이 Windows 설치 파일(.exe) 실행만으로 설치되며, 데이터는 로컬 PC 내부에서만 처리됩니다. 설치 전 U4A Workspace를 종료해 주세요.",
+        search: "플러그인 검색",
+        searchPh: "이름, 모델, 기능 검색...",
+        category: "플러그인 대분류",
+        version: "버전",
+        allCategories: "전체 대분류",
+        allVersions: "전체 버전",
+        download: "다운로드 (.exe)",
+        empty: "조건에 맞는 플러그인이 없습니다.",
+        ramMin: "최소 RAM",
+        ramRec: "권장 RAM",
+        disk: "여유공간",
+        gpuRec: "권장 GPU",
+        cpuOnly: "CPU 전용 가능",
+        license: "라이선스",
+        categories: {
+          translator: "로컬 영한 번역 플러그인",
+          summarizer: "문서 요약 플러그인",
+          assistant: "코드 보조 플러그인"
+        },
+        tiers: {
+          light: "⚡ 경량",
+          standard: "✨ 고품질",
+          high: "🚀 최고사양"
+        }
+      },
+      en: {
+        subtitle: "Official Local AI & Extension Plugin Download Portal for U4A Workspace",
+        releases: "All Releases",
+        notice: "💡 All plugins are self-contained Windows installers (.exe) requiring no Python or npm. All processing stays 100% local on your PC. Please close U4A Workspace before installing.",
+        search: "Search Plugins",
+        searchPh: "Search by name, model, or feature...",
+        category: "Category",
+        version: "Version",
+        allCategories: "All Categories",
+        allVersions: "All Versions",
+        download: "Download (.exe)",
+        empty: "No plugins match your filter.",
+        ramMin: "Min RAM",
+        ramRec: "Rec RAM",
+        disk: "Disk",
+        gpuRec: "Rec GPU",
+        cpuOnly: "CPU Supported",
+        license: "License",
+        categories: {
+          translator: "Local EN→KO Translator Plugins",
+          summarizer: "Document Summarizer Plugins",
+          assistant: "Code Assistant Plugins"
+        },
+        tiers: {
+          light: "⚡ Light",
+          standard: "✨ High Quality",
+          high: "🚀 Pro"
+        }
+      }
+    };
+
+    let lang = "ko";
+    let manifestData = null;
+
+    const elRoot = document.getElementById("plugin-root");
+    const elSearch = document.getElementById("search-input");
+    const elCategory = document.getElementById("category-select");
+    const elVersion = document.getElementById("version-select");
+
+    function formatSize(mb) {
+      if (!mb) return "";
+      return mb >= 1000 ? `${(mb / 1024).toFixed(2)} GB` : `${Math.round(mb)} MB`;
+    }
+
+    function populateFilters() {
+      const t = I18N[lang];
+      const plugins = (manifestData && manifestData.plugins) || [];
+
+      const curCat = elCategory.value || "all";
+      const cats = Array.from(new Set(plugins.map((p) => p.category)));
+      elCategory.innerHTML = `<option value="all">${t.allCategories}</option>` +
+        cats.map((c) => `<option value="${c}">🧩 ${t.categories[c] || c}</option>`).join("");
+      elCategory.value = cats.includes(curCat) ? curCat : "all";
+
+      const curVer = elVersion.value || "all";
+      const vers = Array.from(new Set(plugins.map((p) => p.version)));
+      elVersion.innerHTML = `<option value="all">${t.allVersions}</option>` +
+        vers.map((v) => `<option value="${v}">v${v}</option>`).join("");
+      elVersion.value = vers.includes(curVer) ? curVer : "all";
+    }
+
+    function applyStaticText() {
+      const t = I18N[lang];
+      document.documentElement.lang = lang;
+      document.getElementById("subtitle").textContent = t.subtitle;
+      document.getElementById("lbl-releases").textContent = t.releases;
+      document.getElementById("notice-text").textContent = t.notice;
+      document.getElementById("lbl-search").textContent = t.search;
+      elSearch.placeholder = t.searchPh;
+      document.getElementById("lbl-category").textContent = t.category;
+      document.getElementById("lbl-version").textContent = t.version;
+      document.getElementById("btn-ko").classList.toggle("active", lang === "ko");
+      document.getElementById("btn-en").classList.toggle("active", lang === "en");
+    }
+
+    function render() {
+      const t = I18N[lang];
+      const plugins = (manifestData && manifestData.plugins) || [];
+      const q = elSearch.value.trim().toLowerCase();
+      const catFilter = elCategory.value;
+      const verFilter = elVersion.value;
+
+      const filtered = plugins.filter((p) => {
+        if (catFilter !== "all" && p.category !== catFilter) return false;
+        if (verFilter !== "all" && p.version !== verFilter) return false;
+        if (q) {
+          const hay = [
+            p.id,
+            p.category,
+            p.label && p.label.ko,
+            p.label && p.label.en,
+            p.description && p.description.ko,
+            p.description && p.description.en
+          ].filter(Boolean).join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        elRoot.innerHTML = `<div class="empty">${t.empty}</div>`;
+        return;
+      }
+
+      const grouped = new Map();
+      for (const p of filtered) {
+        if (!grouped.has(p.category)) grouped.set(p.category, []);
+        grouped.get(p.category).push(p);
+      }
+
+      let html = "";
+      for (const [cat, items] of grouped.entries()) {
+        const catName = t.categories[cat] || cat;
+        html += `
+          <section class="category-section">
+            <div class="category-header">
+              <h2 class="category-title"><span>🧩</span><span>${catName}</span></h2>
+              <span class="category-count">${items.length}</span>
+            </div>
+            <div class="grid">
+              ${items.map((p) => renderCard(p, t)).join("")}
+            </div>
+          </section>
+        `;
+      }
+      elRoot.innerHTML = html;
+    }
+
+    function renderCard(p, t) {
+      const title = (p.label && (p.label[lang] || p.label.en || p.label.ko)) || p.id;
+      const desc = (p.description && (p.description[lang] || p.description.en || p.description.ko)) || "";
+      const tierText = (t.tiers && t.tiers[p.tier]) || p.tier || "";
+      const tierCls = p.tier === "light" ? "tier-light" : "tier-standard";
+      const req = p.requirements || {};
+      const dl = p.download || {};
+
+      const specPills = [];
+      if (req.os) specPills.push(req.os);
+      if (req.minRamGb) specPills.push(`${t.ramMin} ${req.minRamGb}GB+`);
+      if (req.recommendedRamGb) specPills.push(`${t.ramRec} ${req.recommendedRamGb}GB+`);
+      if (req.diskSpaceMb) specPills.push(`${t.disk} ${formatSize(req.diskSpaceMb)}+`);
+      if (req.recommendedGpu) specPills.push(`${t.gpuRec}: ${req.recommendedGpu}`);
+      else specPills.push(t.cpuOnly);
+
+      return `
+        <article class="card">
+          <div class="card-top">
+            <div class="card-title">${title}</div>
+            <div class="badges">
+              ${tierText ? `<span class="badge ${tierCls}">${tierText}</span>` : ""}
+              <span class="badge version">v${p.version}</span>
+            </div>
+          </div>
+          <p class="card-desc">${desc}</p>
+          <div class="specs">
+            ${specPills.map((s) => `<span class="spec-pill">${s}</span>`).join("")}
+          </div>
+          <div class="card-footer">
+            <div class="meta-small">${t.license}: ${p.license || "-"} · ${formatSize(dl.sizeMb)}</div>
+            <a class="btn-download" href="${dl.url || "#"}" rel="noopener">
+              ⬇ ${t.download}
+            </a>
+          </div>
+        </article>
+      `;
+    }
+
+    async function boot() {
+      applyStaticText();
+      try {
+        const res = await fetch("./manifest.json", { cache: "no-cache" });
+        manifestData = await res.json();
+        populateFilters();
+        render();
+      } catch (err) {
+        elRoot.innerHTML = `<div class="empty">Failed to load manifest.json (${err.message})</div>`;
+      }
+    }
+
+    document.getElementById("btn-ko").addEventListener("click", () => {
+      lang = "ko";
+      applyStaticText();
+      populateFilters();
+      render();
+    });
+    document.getElementById("btn-en").addEventListener("click", () => {
+      lang = "en";
+      applyStaticText();
+      populateFilters();
+      render();
+    });
+    elSearch.addEventListener("input", render);
+    elCategory.addEventListener("change", render);
+    elVersion.addEventListener("change", render);
+
+    boot();
+  </script>
+</body>
+</html>
