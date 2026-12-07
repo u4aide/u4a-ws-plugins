@@ -307,8 +307,40 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .card-ver-select {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 10px;
+      border-radius: 9px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .card-ver-select:focus {
+      border-color: var(--accent-cyan);
+    }
+
+    .ver-note {
+      font-size: 0.8rem;
+      color: #a5f3fc;
+      background: rgba(34, 211, 238, 0.06);
+      border-left: 2px solid var(--accent-cyan);
+      padding: 6px 10px;
+      border-radius: 6px;
     }
 
     .meta-small {
@@ -513,6 +545,17 @@
       return (t.categories && t.categories[cat]) || cat;
     }
 
+    function getPluginVersions(p) {
+      if (Array.isArray(p.versions) && p.versions.length > 0) return p.versions;
+      return [{
+        version: p.version,
+        releasedAt: p.releasedAt || "",
+        notes: p.notes || null,
+        comingSoon: Boolean(p.comingSoon),
+        download: p.download || {}
+      }];
+    }
+
     function populateFilters() {
       const t = I18N[lang];
       const plugins = (manifestData && manifestData.plugins) || [];
@@ -524,7 +567,13 @@
       elCategory.value = cats.includes(curCat) ? curCat : "all";
 
       const curVer = elVersion.value || "all";
-      const vers = Array.from(new Set(plugins.map((p) => p.version)));
+      const verSet = new Set();
+      for (const p of plugins) {
+        for (const v of getPluginVersions(p)) {
+          if (v.version) verSet.add(v.version);
+        }
+      }
+      const vers = Array.from(verSet).sort((a, b) => b.localeCompare(a, undefined, { numeric: true }));
       elVersion.innerHTML = `<option value="all">${t.allVersions}</option>` +
         vers.map((v) => `<option value="${v}">v${v}</option>`).join("");
       elVersion.value = vers.includes(curVer) ? curVer : "all";
@@ -553,7 +602,10 @@
 
       const filtered = plugins.filter((p) => {
         if (catFilter !== "all" && p.category !== catFilter) return false;
-        if (verFilter !== "all" && p.version !== verFilter) return false;
+        if (verFilter !== "all") {
+          const hasVer = getPluginVersions(p).some((v) => v.version === verFilter);
+          if (!hasVer) return false;
+        }
         if (q) {
           const hay = [
             p.id,
@@ -589,7 +641,7 @@
               <span class="category-count">${items.length}</span>
             </div>
             <div class="grid">
-              ${items.map((p) => renderCard(p, t)).join("")}
+              ${items.map((p) => renderCard(p, t, verFilter)).join("")}
             </div>
           </section>
         `;
@@ -597,13 +649,19 @@
       elRoot.innerHTML = html;
     }
 
-    function renderCard(p, t) {
+    function renderCard(p, t, forcedVer) {
       const title = (p.label && (p.label[lang] || p.label.en || p.label.ko)) || p.id;
       const desc = (p.description && (p.description[lang] || p.description.en || p.description.ko)) || "";
       const tierText = (t.tiers && t.tiers[p.tier]) || p.tier || "";
       const tierCls = p.tier === "light" ? "tier-light" : "tier-standard";
       const req = p.requirements || {};
-      const dl = p.download || {};
+      const versions = getPluginVersions(p);
+      const selectedIdx = forcedVer && forcedVer !== "all"
+        ? Math.max(0, versions.findIndex((v) => v.version === forcedVer))
+        : 0;
+      const activeVer = versions[selectedIdx] || versions[0];
+      const dl = activeVer.download || {};
+      const noteText = activeVer.notes ? (activeVer.notes[lang] || activeVer.notes.ko || activeVer.notes.en || "") : "";
 
       const specPills = [];
       if (req.os) specPills.push(req.os);
@@ -613,30 +671,82 @@
       if (req.recommendedGpu) specPills.push(`${t.gpuRec}: ${req.recommendedGpu}`);
       else specPills.push(t.cpuOnly);
 
+      const verOptions = versions.map((v, idx) => {
+        const suffix = idx === 0 ? (lang === "ko" ? " (최신)" : " (Latest)") : "";
+        return `<option value="${idx}" ${idx === selectedIdx ? "selected" : ""}>v${v.version}${suffix}</option>`;
+      }).join("");
+
+      const actionBtn = activeVer.comingSoon || p.comingSoon || !dl.url
+        ? `<span class="btn-disabled" data-role="dl-btn">${lang === "ko" ? "🚧 준비 중 (테스트)" : "🚧 Coming Soon (Sample)"}</span>`
+        : `<a class="btn-download" data-role="dl-btn" href="${dl.url}" rel="noopener">⬇ ${t.download}</a>`;
+
       return `
-        <article class="card">
+        <article class="card" data-plugin-id="${p.id}">
           <div class="card-top">
             <div class="card-title">${title}</div>
             <div class="badges">
               ${tierText ? `<span class="badge ${tierCls}">${tierText}</span>` : ""}
-              <span class="badge version">v${p.version}</span>
+              <span class="badge version" data-role="ver-badge">v${activeVer.version}</span>
             </div>
           </div>
           <p class="card-desc">${desc}</p>
+          ${noteText ? `<div class="ver-note" data-role="ver-note">📌 ${noteText}</div>` : `<div class="ver-note" data-role="ver-note" style="display:none"></div>`}
           <div class="specs">
             ${specPills.map((s) => `<span class="spec-pill">${s}</span>`).join("")}
           </div>
           <div class="card-footer">
-            <div class="meta-small">${t.license}: ${p.license || "-"}${dl.sizeMb ? " · " + formatSize(dl.sizeMb) : ""}</div>
-            ${
-              p.comingSoon || !dl.url
-                ? `<span class="btn-disabled">${lang === "ko" ? "🚧 준비 중 (테스트)" : "🚧 Coming Soon (Sample)"}</span>`
-                : `<a class="btn-download" href="${dl.url}" rel="noopener">⬇ ${t.download}</a>`
-            }
+            <div class="meta-small" data-role="meta">${t.license}: ${p.license || "-"}${dl.sizeMb ? " · " + formatSize(dl.sizeMb) : ""}</div>
+            <div class="card-actions">
+              ${versions.length > 1 ? `<select class="card-ver-select" data-plugin-id="${p.id}" aria-label="Select version">${verOptions}</select>` : ""}
+              ${actionBtn}
+            </div>
           </div>
         </article>
       `;
     }
+
+    elRoot.addEventListener("change", (e) => {
+      const sel = e.target.closest(".card-ver-select");
+      if (!sel) return;
+      const pluginId = sel.getAttribute("data-plugin-id");
+      const idx = Number(sel.value) || 0;
+      const plugins = (manifestData && manifestData.plugins) || [];
+      const p = plugins.find((x) => x.id === pluginId);
+      if (!p) return;
+
+      const t = I18N[lang];
+      const versions = getPluginVersions(p);
+      const v = versions[idx] || versions[0];
+      const dl = v.download || {};
+      const card = sel.closest(".card");
+      if (!card) return;
+
+      const badge = card.querySelector('[data-role="ver-badge"]');
+      if (badge) badge.textContent = `v${v.version}`;
+
+      const noteEl = card.querySelector('[data-role="ver-note"]');
+      const noteText = v.notes ? (v.notes[lang] || v.notes.ko || v.notes.en || "") : "";
+      if (noteEl) {
+        if (noteText) {
+          noteEl.textContent = `📌 ${noteText}`;
+          noteEl.style.display = "";
+        } else {
+          noteEl.style.display = "none";
+        }
+      }
+
+      const meta = card.querySelector('[data-role="meta"]');
+      if (meta) meta.textContent = `${t.license}: ${p.license || "-"}${dl.sizeMb ? " · " + formatSize(dl.sizeMb) : ""}`;
+
+      const oldBtn = card.querySelector('[data-role="dl-btn"]');
+      if (oldBtn) {
+        const wrapper = document.createElement("div");
+        wrapper.innerHTML = v.comingSoon || p.comingSoon || !dl.url
+          ? `<span class="btn-disabled" data-role="dl-btn">${lang === "ko" ? "🚧 준비 중 (테스트)" : "🚧 Coming Soon (Sample)"}</span>`
+          : `<a class="btn-download" data-role="dl-btn" href="${dl.url}" rel="noopener">⬇ ${t.download}</a>`;
+        oldBtn.replaceWith(wrapper.firstElementChild);
+      }
+    });
 
     async function boot() {
       applyStaticText();

@@ -1,13 +1,17 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "repository": "https://github.com/u4aide/u4a-ws-plugins",
   "updatedAt": "2026-12-07",
   "plugins": [
     {
       "id": "u4a-en2ko-translator",
       "category": "translator",
+      "categoryLabel": {
+        "ko": "로컬 영한 번역 플러그인",
+        "en": "Local EN→KO Translator Plugins"
+      },
       "direction": "en->ko",
-      "version": "4.0.0",
+      "version": "4.2.0",
       "tier": "light",
       "label": {
         "ko": "경량 번역 (OPUS-MT · 저사양/빠름)",
@@ -24,18 +28,49 @@
         "diskSpaceMb": 500,
         "gpuRequired": false
       },
-      "download": {
-        "fileName": "U4A-WS-PRD-En2Ko-Translator-Plugin-Setup-v4.0.0.exe",
-        "sizeMb": 325.14,
-        "url": "https://github.com/u4aide/u4a-ws-plugins/releases/download/translator-opus-v4.0.0/U4A-WS-PRD-En2Ko-Translator-Plugin-Setup-v4.0.0.exe"
-      },
+      "versions": [
+        {
+          "version": "4.2.0",
+          "comingSoon": true,
+          "notes": {
+            "ko": "[테스트 샘플] DOM 스크롤 번역 속도 20% 개선 및 캐시 최적화",
+            "en": "[Test Sample] 20% faster DOM scroll translation & cache optimization"
+          },
+          "download": { "fileName": "", "sizeMb": 326.0, "url": "" }
+        },
+        {
+          "version": "4.1.0",
+          "comingSoon": true,
+          "notes": {
+            "ko": "[테스트 샘플] SAP Help 코드 블록 제외 패턴 추가",
+            "en": "[Test Sample] Added extra SAP Help code block skip patterns"
+          },
+          "download": { "fileName": "", "sizeMb": 325.5, "url": "" }
+        },
+        {
+          "version": "4.0.0",
+          "notes": {
+            "ko": "최초 정식 배포 (OPUS-MT INT8 ONNX + 다국어 라벨 적용)",
+            "en": "Initial release (OPUS-MT INT8 ONNX + multilingual labels)"
+          },
+          "download": {
+            "fileName": "U4A-WS-PRD-En2Ko-Translator-Plugin-Setup-v4.0.0.exe",
+            "sizeMb": 325.14,
+            "url": "https://github.com/u4aide/u4a-ws-plugins/releases/download/translator-opus-v4.0.0/U4A-WS-PRD-En2Ko-Translator-Plugin-Setup-v4.0.0.exe"
+          }
+        }
+      ],
       "license": "CC-BY-4.0"
     },
     {
       "id": "u4a-en2ko-translator-hymt2",
       "category": "translator",
+      "categoryLabel": {
+        "ko": "로컬 영한 번역 플러그인",
+        "en": "Local EN→KO Translator Plugins"
+      },
       "direction": "en->ko",
-      "version": "4.0.0",
+      "version": "4.1.0",
       "tier": "standard",
       "label": {
         "ko": "고품질 번역 (Hy-MT2 · 중/고사양)",
@@ -54,11 +89,29 @@
         "gpuRequired": false,
         "recommendedGpu": "Vulkan GPU (VRAM 2GB+)"
       },
-      "download": {
-        "fileName": "U4A-WS-PRD-En2Ko-HyMT2-Plugin-Setup-v4.0.0.exe",
-        "sizeMb": 1106.73,
-        "url": "https://github.com/u4aide/u4a-ws-plugins/releases/download/translator-hymt2-v4.0.0/U4A-WS-PRD-En2Ko-HyMT2-Plugin-Setup-v4.0.0.exe"
-      },
+      "versions": [
+        {
+          "version": "4.1.0",
+          "comingSoon": true,
+          "notes": {
+            "ko": "[테스트 샘플] SAP ABAP 기본 용어집(Glossary) 내장 및 유휴 메모리 해제 개선",
+            "en": "[Test Sample] Built-in SAP ABAP glossary & improved idle memory release"
+          },
+          "download": { "fileName": "", "sizeMb": 1108.0, "url": "" }
+        },
+        {
+          "version": "4.0.0",
+          "notes": {
+            "ko": "최초 정식 배포 (Hy-MT2-1.8B Q4_K_M + Vulkan/CPU 자동 폴백)",
+            "en": "Initial release (Hy-MT2-1.8B Q4_K_M + Vulkan/CPU auto-fallback)"
+          },
+          "download": {
+            "fileName": "U4A-WS-PRD-En2Ko-HyMT2-Plugin-Setup-v4.0.0.exe",
+            "sizeMb": 1106.73,
+            "url": "https://github.com/u4aide/u4a-ws-plugins/releases/download/translator-hymt2-v4.0.0/U4A-WS-PRD-En2Ko-HyMT2-Plugin-Setup-v4.0.0.exe"
+          }
+        }
+      ],
       "license": "Apache-2.0"
     },
     {
