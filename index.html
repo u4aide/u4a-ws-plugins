@@ -476,6 +476,9 @@
           <button id="btn-ko" class="active" type="button">한국어</button>
           <button id="btn-en" type="button">English</button>
         </div>
+        <a class="gh-link" href="https://github.com/u4aide/u4a-ws-plugins" target="_blank" rel="noopener">
+          <span id="lbl-github">GitHub 홈</span> ↗
+        </a>
         <a class="gh-link" href="https://github.com/u4aide/u4a-ws-plugins/releases" target="_blank" rel="noopener">
           <span id="lbl-releases">전체 릴리즈</span> ↗
         </a>
@@ -518,6 +521,7 @@
     const I18N = {
       ko: {
         subtitle: "U4A Workspace 공식 로컬 AI 및 확장 플러그인 다운로드 포털",
+        githubHome: "GitHub 홈",
         releases: "전체 릴리즈",
         notice: "💡 모든 플러그인은 별도 Python·npm 설치 없이 Windows 설치 파일(.exe) 실행만으로 설치되며, 데이터는 로컬 PC 내부에서만 처리됩니다. 설치 전 U4A Workspace를 종료해 주세요.",
         search: "플러그인 검색",
@@ -547,6 +551,7 @@
       },
       en: {
         subtitle: "Official Local AI & Extension Plugin Download Portal for U4A Workspace",
+        githubHome: "GitHub Home",
         releases: "All Releases",
         notice: "💡 All plugins are self-contained Windows installers (.exe) requiring no Python or npm. All processing stays 100% local on your PC. Please close U4A Workspace before installing.",
         search: "Search Plugins",
@@ -648,6 +653,7 @@
       const t = I18N[lang];
       document.documentElement.lang = lang;
       document.getElementById("subtitle").textContent = t.subtitle;
+      document.getElementById("lbl-github").textContent = t.githubHome;
       document.getElementById("lbl-releases").textContent = t.releases;
       document.getElementById("notice-text").textContent = t.notice;
       document.getElementById("lbl-search").textContent = t.search;
