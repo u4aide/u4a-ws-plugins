@@ -11,7 +11,7 @@
         "en": "Local EN→KO Translator Plugins"
       },
       "direction": "en->ko",
-      "version": "4.2.0",
+      "version": "4.0.0",
       "tier": "light",
       "label": {
         "ko": "경량 번역 (OPUS-MT · 저사양/빠름)",
@@ -30,28 +30,10 @@
       },
       "versions": [
         {
-          "version": "4.2.0",
-          "comingSoon": true,
-          "notes": {
-            "ko": "[테스트 샘플] DOM 스크롤 번역 속도 20% 개선 및 캐시 최적화",
-            "en": "[Test Sample] 20% faster DOM scroll translation & cache optimization"
-          },
-          "download": { "fileName": "", "sizeMb": 326.0, "url": "" }
-        },
-        {
-          "version": "4.1.0",
-          "comingSoon": true,
-          "notes": {
-            "ko": "[테스트 샘플] SAP Help 코드 블록 제외 패턴 추가",
-            "en": "[Test Sample] Added extra SAP Help code block skip patterns"
-          },
-          "download": { "fileName": "", "sizeMb": 325.5, "url": "" }
-        },
-        {
           "version": "4.0.0",
           "notes": {
-            "ko": "최초 정식 배포 (OPUS-MT INT8 ONNX + 다국어 라벨 적용)",
-            "en": "Initial release (OPUS-MT INT8 ONNX + multilingual labels)"
+            "ko": "최초 정식 배포 (OPUS-MT INT8 ONNX · CPU 전용)",
+            "en": "Initial release (OPUS-MT INT8 ONNX · CPU only)"
           },
           "download": {
             "fileName": "U4A-WS-PRD-En2Ko-Translator-Plugin-Setup-v4.0.0.exe",
@@ -70,7 +52,7 @@
         "en": "Local EN→KO Translator Plugins"
       },
       "direction": "en->ko",
-      "version": "4.1.0",
+      "version": "4.0.0",
       "tier": "standard",
       "label": {
         "ko": "고품질 번역 (Hy-MT2 · 중/고사양)",
@@ -91,195 +73,16 @@
       },
       "versions": [
         {
-          "version": "4.1.0",
-          "comingSoon": true,
-          "notes": {
-            "ko": "[테스트 샘플] SAP ABAP 기본 용어집(Glossary) 내장 및 유휴 메모리 해제 개선",
-            "en": "[Test Sample] Built-in SAP ABAP glossary & improved idle memory release"
-          },
-          "download": { "fileName": "", "sizeMb": 1108.0, "url": "" }
-        },
-        {
           "version": "4.0.0",
           "notes": {
-            "ko": "최초 정식 배포 (Hy-MT2-1.8B Q4_K_M + Vulkan/CPU 자동 폴백)",
-            "en": "Initial release (Hy-MT2-1.8B Q4_K_M + Vulkan/CPU auto-fallback)"
+            "ko": "최초 정식 배포 (Hy-MT2-1.8B Q4_K_M · Vulkan GPU/CPU 자동 폴백)",
+            "en": "Initial release (Hy-MT2-1.8B Q4_K_M · Vulkan GPU/CPU auto-fallback)"
           },
           "download": {
             "fileName": "U4A-WS-PRD-En2Ko-HyMT2-Plugin-Setup-v4.0.0.exe",
             "sizeMb": 1106.73,
             "url": "https://github.com/u4aide/u4a-ws-plugins/releases/download/translator-hymt2-v4.0.0/U4A-WS-PRD-En2Ko-HyMT2-Plugin-Setup-v4.0.0.exe"
           }
-        }
-      ],
-      "license": "Apache-2.0"
-    },
-    {
-      "id": "u4a-en2ko-translator-qwen4b-sample",
-      "category": "translator",
-      "categoryLabel": {
-        "ko": "로컬 영한 번역 플러그인",
-        "en": "Local EN→KO Translator Plugins"
-      },
-      "direction": "en->ko",
-      "version": "4.3.0",
-      "tier": "high",
-      "comingSoon": true,
-      "label": {
-        "ko": "전문가 번역 (Qwen3-4B · 테스트 샘플)",
-        "en": "Pro Translator (Qwen3-4B · Test Sample)"
-      },
-      "description": {
-        "ko": "같은 대분류 내 다중 버전 카드 배치 확인용 테스트 샘플 항목입니다.",
-        "en": "Test sample card to preview multi-version cards inside one category group."
-      },
-      "requirements": {
-        "os": "Windows 10/11 64-bit",
-        "minRamGb": 16,
-        "diskSpaceMb": 3000,
-        "recommendedGpu": "Vulkan GPU (VRAM 4GB+)"
-      },
-      "versions": [
-        {
-          "version": "4.3.0",
-          "comingSoon": true,
-          "notes": { "ko": "[테스트] 긴 ABAP 문맥 8K 토큰 확장", "en": "[Sample] Extended 8K context for long ABAP docs" },
-          "download": { "fileName": "", "sizeMb": 2590, "url": "" }
-        },
-        {
-          "version": "4.2.0",
-          "comingSoon": true,
-          "notes": { "ko": "[테스트] Vulkan GPU 메모리 15% 절감", "en": "[Sample] 15% lower Vulkan GPU VRAM usage" },
-          "download": { "fileName": "", "sizeMb": 2560, "url": "" }
-        },
-        {
-          "version": "4.1.0",
-          "comingSoon": true,
-          "notes": { "ko": "[테스트] Qwen3-4B 초기 샘플", "en": "[Sample] Initial Qwen3-4B preview" },
-          "download": { "fileName": "", "sizeMb": 2540, "url": "" }
-        }
-      ],
-      "license": "Apache-2.0"
-    },
-    {
-      "id": "u4a-ko2en-translator-sample",
-      "category": "translator",
-      "categoryLabel": {
-        "ko": "로컬 영한 번역 플러그인",
-        "en": "Local EN→KO Translator Plugins"
-      },
-      "direction": "ko->en",
-      "version": "4.2.0",
-      "tier": "light",
-      "comingSoon": true,
-      "label": {
-        "ko": "한영 번역 (KO→EN · 테스트 샘플)",
-        "en": "KO→EN Translator (Test Sample)"
-      },
-      "description": {
-        "ko": "같은 대분류 내 2×2 그리드 및 버전 전환 확인용 테스트 샘플 항목입니다.",
-        "en": "Test sample card to verify 2x2 grid & version switching inside a category panel."
-      },
-      "requirements": {
-        "os": "Windows 10/11 64-bit",
-        "minRamGb": 4,
-        "diskSpaceMb": 500,
-        "gpuRequired": false
-      },
-      "versions": [
-        {
-          "version": "4.2.0",
-          "comingSoon": true,
-          "notes": { "ko": "[테스트] 영문 SAP UI 라벨 번역 정확도 향상", "en": "[Sample] Improved English SAP UI label accuracy" },
-          "download": { "fileName": "", "sizeMb": 342, "url": "" }
-        },
-        {
-          "version": "4.0.0",
-          "comingSoon": true,
-          "notes": { "ko": "[테스트] KO→EN 초기 샘플", "en": "[Sample] Initial KO->EN preview" },
-          "download": { "fileName": "", "sizeMb": 340, "url": "" }
-        }
-      ],
-      "license": "CC-BY-4.0"
-    },
-    {
-      "id": "u4a-doc-summarizer-sample",
-      "category": "summarizer",
-      "categoryLabel": {
-        "ko": "로컬 문서 요약 플러그인",
-        "en": "Local Document Summarizer Plugins"
-      },
-      "version": "4.1.0",
-      "tier": "standard",
-      "comingSoon": true,
-      "label": {
-        "ko": "SAP 문서 요약 (테스트 샘플)",
-        "en": "SAP Doc Summarizer (Test Sample)"
-      },
-      "description": {
-        "ko": "다중 카테고리 및 버전 필터 표시 확인용 테스트 샘플 항목입니다.",
-        "en": "Sample test item to preview multi-category and version filter layout."
-      },
-      "requirements": {
-        "os": "Windows 10/11 64-bit",
-        "minRamGb": 8,
-        "recommendedRamGb": 16,
-        "diskSpaceMb": 1800,
-        "gpuRequired": false,
-        "recommendedGpu": "Vulkan GPU (VRAM 4GB+)"
-      },
-      "versions": [
-        {
-          "version": "4.1.0",
-          "comingSoon": true,
-          "notes": { "ko": "[테스트] 긴 SAP Help 문서 핵심 3줄 요약 지원", "en": "[Sample] 3-bullet summary for long SAP Help docs" },
-          "download": { "fileName": "", "sizeMb": 1250, "url": "" }
-        },
-        {
-          "version": "4.0.0",
-          "comingSoon": true,
-          "notes": { "ko": "[테스트] 문서 요약 초기 샘플", "en": "[Sample] Initial summarizer preview" },
-          "download": { "fileName": "", "sizeMb": 1220, "url": "" }
-        }
-      ],
-      "license": "Apache-2.0"
-    },
-    {
-      "id": "u4a-abap-summarizer-sample",
-      "category": "summarizer",
-      "categoryLabel": {
-        "ko": "로컬 문서 요약 플러그인",
-        "en": "Local Document Summarizer Plugins"
-      },
-      "version": "4.0.1",
-      "tier": "light",
-      "comingSoon": true,
-      "label": {
-        "ko": "ABAP 코드 주석 요약 (테스트 샘플)",
-        "en": "ABAP Code Summary (Test Sample)"
-      },
-      "description": {
-        "ko": "2번째 그룹 패널 내 2열 카드 배치 확인용 테스트 샘플 항목입니다.",
-        "en": "Test sample card to preview 2-column layout in the second category panel."
-      },
-      "requirements": {
-        "os": "Windows 10/11 64-bit",
-        "minRamGb": 8,
-        "diskSpaceMb": 1200,
-        "gpuRequired": false
-      },
-      "versions": [
-        {
-          "version": "4.0.1",
-          "comingSoon": true,
-          "notes": { "ko": "[테스트] ABAP 클래스 메서드 주석 추출 정확도 개선", "en": "[Sample] Improved ABAP method doc extraction" },
-          "download": { "fileName": "", "sizeMb": 985, "url": "" }
-        },
-        {
-          "version": "4.0.0",
-          "comingSoon": true,
-          "notes": { "ko": "[테스트] ABAP 요약 초기 샘플", "en": "[Sample] Initial ABAP summarizer preview" },
-          "download": { "fileName": "", "sizeMb": 980, "url": "" }
         }
       ],
       "license": "Apache-2.0"
