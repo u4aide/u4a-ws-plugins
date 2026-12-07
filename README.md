@@ -47,10 +47,9 @@ PC 사양과 용도에 맞춰 원하는 플러그인을 선택 설치하세요. 
 
 ## 📂 설치 안내
 
-1. 위 표에서 원하는 플러그인의 **다운로드 (.exe)** 를 클릭해 설치 파일을 받습니다.
-2. **U4A Workspace를 종료**한 상태에서 `.exe`를 실행해 설치합니다.
-3. 설치 경로: `%APPDATA%\com.u4a.ws\plugins\local-llms\<카테고리>\<플러그인폴더>`
-4. 이전 버전이 필요하면 [**Releases**](https://github.com/u4aide/u4a-ws-plugins/releases) 페이지에서 태그별로 내려받을 수 있습니다.
+1. 위 목록에서 원하는 플러그인의 **다운로드 (.exe)** 를 클릭해 설치 파일을 받습니다.
+2. **U4A Workspace를 종료**한 상태에서 `.exe`를 실행하면 각 플러그인별 지정 경로에 자동 설치됩니다. *(상세 경로는 각 플러그인 상세 보기 및 설치 화면에서 확인 가능)*
+3. 이전 버전이 필요하면 [**Releases**](https://github.com/u4aide/u4a-ws-plugins/releases) 페이지에서 태그별로 내려받을 수 있습니다.
 
 ---
 
