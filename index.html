@@ -818,7 +818,27 @@
       }
     });
 
+    function getLangFromUrl() {
+      const p = new URLSearchParams(window.location.search).get("lang");
+      return p && p.toLowerCase() === "en" ? "en" : "ko";
+    }
+
+    function setLanguage(nextLang, syncUrl = true) {
+      lang = nextLang === "en" ? "en" : "ko";
+      if (syncUrl && window.history && typeof window.history.replaceState === "function") {
+        const u = new URL(window.location.href);
+        u.searchParams.set("lang", lang);
+        window.history.replaceState(null, "", u.toString());
+      }
+      applyStaticText();
+      if (manifestData) {
+        populateFilters();
+        render();
+      }
+    }
+
     async function boot() {
+      lang = getLangFromUrl();
       applyStaticText();
       try {
         const res = await fetch("./manifest.json", { cache: "no-cache" });
@@ -830,18 +850,9 @@
       }
     }
 
-    document.getElementById("btn-ko").addEventListener("click", () => {
-      lang = "ko";
-      applyStaticText();
-      populateFilters();
-      render();
-    });
-    document.getElementById("btn-en").addEventListener("click", () => {
-      lang = "en";
-      applyStaticText();
-      populateFilters();
-      render();
-    });
+    document.getElementById("btn-ko").addEventListener("click", () => setLanguage("ko", true));
+    document.getElementById("btn-en").addEventListener("click", () => setLanguage("en", true));
+    window.addEventListener("popstate", () => setLanguage(getLangFromUrl(), false));
     elSearch.addEventListener("input", render);
     elCategory.addEventListener("change", () => {
       populateVersionFilter();
