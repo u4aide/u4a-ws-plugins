@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" translate="no" class="notranslate">
+<html lang="ko" translate="no" class="notranslate dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,511 +7,130 @@
   <meta name="googlebot" content="notranslate" />
   <title>U4A Workspace Plugins — Official Download Portal</title>
   <link rel="icon" type="image/png" href="./assets/logo.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            u4aBg: "#0b0a14",
+            u4aSurface: "#141225",
+            u4aSurface2: "#1c1833"
+          }
+        }
+      }
+    };
+  </script>
   <style>
-    :root {
-      color-scheme: dark;
-      --bg: #0b0a14;
-      --bg-grad: radial-gradient(circle at 15% 10%, rgba(192, 38, 211, 0.16), transparent 40%),
-                 radial-gradient(circle at 85% 15%, rgba(34, 211, 238, 0.14), transparent 38%),
-                 #0b0a14;
-      --surface: #141225;
-      --surface-2: #1c1833;
-      --border: rgba(168, 85, 247, 0.22);
-      --border-hover: rgba(34, 211, 238, 0.55);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent-magenta: #d946ef;
-      --accent-cyan: #22d3ee;
-      --accent-blue: #0284c7;
-      --badge-light-bg: rgba(56, 189, 248, 0.14);
-      --badge-light-fg: #7dd3fc;
-      --badge-pro-bg: rgba(217, 70, 239, 0.16);
-      --badge-pro-fg: #f0abfc;
-      --radius: 16px;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
+    :root { color-scheme: dark; }
     body {
-      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif;
-      background: var(--bg-grad);
-      color: var(--text);
-      min-height: 100vh;
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(192, 38, 211, 0.16), transparent 40%),
+        radial-gradient(circle at 85% 15%, rgba(34, 211, 238, 0.14), transparent 38%),
+        #0b0a14;
     }
-
-    .container {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 32px 20px 64px;
-    }
-
-    /* Header */
-    header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      padding-bottom: 24px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 28px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .brand img {
-      width: 52px;
-      height: 52px;
-      border-radius: 12px;
-      box-shadow: 0 8px 24px rgba(192, 38, 211, 0.25);
-    }
-
-    .brand h1 {
-      font-size: 1.55rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    .brand p {
-      font-size: 0.92rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .lang-toggle {
-      display: inline-flex;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-    }
-
-    .lang-toggle button {
-      background: transparent;
-      color: var(--muted);
-      border: none;
-      padding: 7px 13px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-
-    .lang-toggle button.active {
-      background: linear-gradient(135deg, var(--accent-magenta), var(--accent-blue));
-      color: #fff;
-    }
-
-    .gh-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 14px;
-      border-radius: 10px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 600;
-      transition: border-color 0.2s;
-    }
-
-    .gh-link:hover { border-color: var(--accent-cyan); }
-
-    /* Notice strip */
-    .notice {
-      background: rgba(34, 211, 238, 0.08);
-      border: 1px solid rgba(34, 211, 238, 0.24);
-      border-radius: 12px;
-      padding: 13px 16px;
-      font-size: 0.9rem;
-      color: #cffafe;
-      margin-bottom: 24px;
-    }
-
-    /* Filter Toolbar */
-    .toolbar {
-      display: grid;
-      grid-template-columns: minmax(200px, 1fr) minmax(270px, 320px) 150px;
-      gap: 12px;
-      margin-bottom: 26px;
-    }
-
-    @media (max-width: 720px) {
-      .toolbar { grid-template-columns: 1fr; }
-    }
-
-    .control {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .control label {
-      font-size: 0.78rem;
-      color: var(--muted);
-      font-weight: 600;
-      letter-spacing: 0.02em;
-    }
-
-    .control input,
-    .control select {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 10px 13px;
-      border-radius: 10px;
-      font-size: 0.92rem;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-
-    .control input:focus,
-    .control select:focus {
-      border-color: var(--accent-cyan);
-    }
-
     select option {
       background-color: #141225;
       color: #f8fafc;
     }
-
-    /* Category Group Panel */
-    .category-panel {
-      background: rgba(20, 18, 37, 0.55);
-      border: 1px solid rgba(168, 85, 247, 0.26);
-      border-radius: 18px;
-      margin-bottom: 24px;
-      overflow: hidden;
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
-    }
-
-    .category-panel > summary {
-      list-style: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 15px 20px;
-      background: linear-gradient(90deg, rgba(168, 85, 247, 0.12), rgba(34, 211, 238, 0.06));
-      border-bottom: 1px solid transparent;
-      cursor: pointer;
-      user-select: none;
-      transition: background 0.18s ease;
-    }
-
-    .category-panel[open] > summary {
-      border-bottom-color: rgba(168, 85, 247, 0.2);
-    }
-
-    .category-panel > summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .category-panel > summary:hover {
-      background: linear-gradient(90deg, rgba(168, 85, 247, 0.18), rgba(34, 211, 238, 0.1));
-    }
-
-    .category-title {
-      font-size: 1.08rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      color: #f8fafc;
-    }
-
-    .category-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .category-count {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: #cbd5e1;
-      background: rgba(15, 23, 42, 0.6);
-      border: 1px solid rgba(168, 85, 247, 0.28);
-      padding: 2px 10px;
-      border-radius: 999px;
-    }
-
-    .category-chevron {
-      font-size: 0.85rem;
-      color: var(--muted);
-      transition: transform 0.2s ease;
-    }
-
-    .category-panel[open] .category-chevron {
-      transform: rotate(180deg);
-    }
-
-    .category-body {
-      padding: 20px;
-    }
-
-    /* Plugin Cards Grid */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(440px, 1fr));
-      gap: 18px;
-    }
-
-    @media (max-width: 520px) {
-      .grid { grid-template-columns: 1fr; }
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-2px);
-      border-color: var(--border-hover);
-      box-shadow: 0 12px 32px rgba(2, 132, 199, 0.14);
-    }
-
-    .card-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .card-title {
-      font-size: 1.12rem;
-      font-weight: 700;
-      color: #fff;
-    }
-
-    .badges {
-      display: flex;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .badge {
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-    }
-
-    .badge.version {
-      background: rgba(255, 255, 255, 0.08);
-      color: #e2e8f0;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-    }
-
-    .badge.tier-light {
-      background: var(--badge-light-bg);
-      color: var(--badge-light-fg);
-    }
-
-    .badge.tier-standard {
-      background: var(--badge-pro-bg);
-      color: var(--badge-pro-fg);
-    }
-
-    .card-desc {
-      font-size: 0.92rem;
-      color: #cbd5e1;
-    }
-
-    .specs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .spec-pill {
-      font-size: 0.78rem;
-      color: #cbd5e1;
-      background: var(--surface-2);
-      border: 1px solid rgba(148, 163, 184, 0.18);
-      padding: 4px 10px;
-      border-radius: 8px;
-    }
-
-    .card-footer {
-      margin-top: auto;
-      padding-top: 12px;
-      border-top: 1px solid rgba(148, 163, 184, 0.12);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .card-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .card-ver-select {
-      background: rgba(34, 211, 238, 0.08);
-      border: 1px solid rgba(34, 211, 238, 0.35);
-      color: #e0f2fe;
-      padding: 8px 11px;
-      border-radius: 9px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      outline: none;
-      cursor: pointer;
-    }
-
-    .card-ver-select:focus {
-      border-color: var(--accent-cyan);
-    }
-
-    .ver-note {
-      font-size: 0.8rem;
-      color: #a5f3fc;
-      background: rgba(34, 211, 238, 0.06);
-      border-left: 2px solid var(--accent-cyan);
-      padding: 6px 10px;
-      border-radius: 6px;
-    }
-
-    .meta-small {
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    .btn-download {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
-      color: #06131f;
-      font-weight: 700;
-      font-size: 0.9rem;
-      padding: 10px 18px;
-      border-radius: 10px;
-      text-decoration: none;
-      transition: opacity 0.18s ease, transform 0.15s ease;
-    }
-
-    .btn-download:hover {
-      opacity: 0.92;
-      transform: translateY(-1px);
-    }
-
-    .btn-disabled {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(148, 163, 184, 0.14);
-      color: var(--muted);
-      border: 1px solid rgba(148, 163, 184, 0.24);
-      font-weight: 600;
-      font-size: 0.88rem;
-      padding: 9px 16px;
-      border-radius: 10px;
-      cursor: default;
-    }
-
-    .empty {
-      text-align: center;
-      padding: 48px 20px;
-      color: var(--muted);
-      background: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: var(--radius);
-    }
-
-    footer {
-      margin-top: 44px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-
-    footer a {
-      color: var(--accent-cyan);
-      text-decoration: none;
-    }
+    details.category-panel > summary::-webkit-details-marker { display: none; }
+    details.category-panel[open] .category-chevron { transform: rotate(180deg); }
   </style>
 </head>
-<body>
-  <div class="container">
-    <header>
-      <div class="brand">
-        <img src="./assets/logo.png" alt="U4A Workspace Plugins" />
+<body class="min-h-screen text-slate-50 antialiased selection:bg-fuchsia-500/30">
+  <div class="mx-auto max-w-6xl px-5 py-8 pb-16">
+    <!-- Header -->
+    <header class="mb-7 flex flex-wrap items-center justify-between gap-4 border-b border-purple-500/20 pb-6">
+      <div class="flex items-center gap-3.5">
+        <img
+          src="./assets/logo.png"
+          alt="U4A Workspace Plugins"
+          class="h-13 w-13 rounded-xl shadow-[0_8px_24px_rgba(192,38,211,0.28)]"
+          style="width:52px;height:52px;"
+        />
         <div>
-          <h1>U4A Workspace Plugins</h1>
-          <p id="subtitle">U4A Workspace 공식 로컬 AI 및 확장 플러그인 다운로드 포털</p>
+          <h1 class="text-2xl font-bold tracking-tight text-white">U4A Workspace Plugins</h1>
+          <p id="subtitle" class="mt-0.5 text-sm text-slate-400">
+            U4A Workspace 공식 로컬 AI 및 확장 플러그인 다운로드 포털
+          </p>
         </div>
       </div>
-      <div class="header-actions">
-        <div class="lang-toggle" role="group" aria-label="Language">
-          <button id="btn-ko" class="active" type="button">한국어</button>
-          <button id="btn-en" type="button">English</button>
+
+      <div class="flex items-center gap-2.5">
+        <div class="inline-flex overflow-hidden rounded-xl border border-purple-500/25 bg-u4aSurface" role="group" aria-label="Language">
+          <button
+            id="btn-ko"
+            type="button"
+            class="cursor-pointer px-3.5 py-2 text-xs font-semibold transition-all"
+          >한국어</button>
+          <button
+            id="btn-en"
+            type="button"
+            class="cursor-pointer px-3.5 py-2 text-xs font-semibold transition-all"
+          >English</button>
         </div>
-        <a class="gh-link" href="https://github.com/u4aide/u4a-ws-plugins/releases" target="_blank" rel="noopener">
+        <a
+          href="https://github.com/u4aide/u4a-ws-plugins/releases"
+          target="_blank"
+          rel="noopener"
+          class="inline-flex items-center gap-1.5 rounded-xl border border-purple-500/25 bg-u4aSurface px-3.5 py-2 text-xs font-semibold text-slate-100 transition hover:border-cyan-400/70"
+        >
           <span id="lbl-releases">전체 릴리즈</span> ↗
         </a>
       </div>
     </header>
 
-    <div class="notice" id="notice-text">
+    <!-- Notice -->
+    <div id="notice-text" class="mb-6 rounded-xl border border-cyan-400/25 bg-cyan-400/10 px-4 py-3 text-sm text-cyan-100">
       💡 모든 플러그인은 별도 Python·npm 설치 없이 Windows 설치 파일(.exe) 실행만으로 설치되며, 데이터는 로컬 PC 내부에서만 처리됩니다. 설치 전 U4A Workspace를 종료해 주세요.
     </div>
 
-    <div class="toolbar">
-      <div class="control">
-        <label for="search-input" id="lbl-search">플러그인 검색</label>
-        <input id="search-input" type="search" placeholder="이름, 모델, 기능 검색..." />
+    <!-- Filter Toolbar -->
+    <div class="mb-7 grid grid-cols-1 gap-3 md:grid-cols-[minmax(200px,1fr)_minmax(270px,330px)_155px]">
+      <div class="flex flex-col gap-1.5">
+        <label for="search-input" id="lbl-search" class="text-xs font-semibold tracking-wide text-slate-400">플러그인 검색</label>
+        <input
+          id="search-input"
+          type="search"
+          placeholder="이름, 모델, 기능 검색..."
+          class="rounded-xl border border-purple-500/25 bg-u4aSurface px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 outline-none transition focus:border-cyan-400"
+        />
       </div>
-      <div class="control">
-        <label for="category-select" id="lbl-category">플러그인 대분류</label>
-        <select id="category-select"></select>
+      <div class="flex flex-col gap-1.5">
+        <label for="category-select" id="lbl-category" class="text-xs font-semibold tracking-wide text-slate-400">플러그인 대분류</label>
+        <select
+          id="category-select"
+          class="rounded-xl border border-purple-500/25 bg-u4aSurface px-3.5 py-2.5 text-sm text-slate-100 outline-none transition focus:border-cyan-400"
+        ></select>
       </div>
-      <div class="control">
-        <label for="version-select" id="lbl-version">버전</label>
-        <select id="version-select"></select>
+      <div class="flex flex-col gap-1.5">
+        <label for="version-select" id="lbl-version" class="text-xs font-semibold tracking-wide text-slate-400">버전</label>
+        <select
+          id="version-select"
+          class="rounded-xl border border-purple-500/25 bg-u4aSurface px-3.5 py-2.5 text-sm text-slate-100 outline-none transition focus:border-cyan-400"
+        ></select>
       </div>
     </div>
 
+    <!-- Plugin Groups -->
     <main id="plugin-root">
-      <div class="empty">Loading plugins...</div>
+      <div class="rounded-2xl border border-dashed border-purple-500/25 bg-u4aSurface py-12 text-center text-sm text-slate-400">
+        Loading plugins...
+      </div>
     </main>
 
-    <footer>
-      <div id="footer-copy">© INFOCG · U4A Solution RnD</div>
-      <div class="footer-links">
-        <a id="lnk-infocg" href="https://infocg.co.kr/" target="_blank" rel="noopener">INFOCG 홈페이지</a> ·
-        <a id="lnk-u4a" href="https://www.u4ainfo.com/ko/index.html" target="_blank" rel="noopener">U4A 공식 사이트</a> ·
-        <a id="lnk-repo" href="https://github.com/u4aide/u4a-ws-plugins" target="_blank" rel="noopener">GitHub Repository</a> ·
-        <a href="./manifest.json" target="_blank" rel="noopener">manifest.json</a>
+    <!-- Footer -->
+    <footer class="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-purple-500/20 pt-5 text-xs text-slate-400">
+      <div id="footer-copy" class="font-medium text-slate-400">© INFOCG · U4A Solution RnD</div>
+      <div class="flex flex-wrap items-center gap-2">
+        <a id="lnk-infocg" href="https://infocg.co.kr/" target="_blank" rel="noopener" class="text-cyan-400 transition hover:text-cyan-300">INFOCG 홈페이지</a>
+        <span class="text-slate-600">·</span>
+        <a id="lnk-u4a" href="https://www.u4ainfo.com/ko/index.html" target="_blank" rel="noopener" class="text-cyan-400 transition hover:text-cyan-300">U4A 공식 사이트</a>
+        <span class="text-slate-600">·</span>
+        <a id="lnk-repo" href="https://github.com/u4aide/u4a-ws-plugins" target="_blank" rel="noopener" class="text-cyan-400 transition hover:text-cyan-300">GitHub Repository</a>
+        <span class="text-slate-600">·</span>
+        <a href="./manifest.json" target="_blank" rel="noopener" class="text-cyan-400 transition hover:text-cyan-300">manifest.json</a>
       </div>
     </footer>
   </div>
@@ -540,7 +159,7 @@
         license: "라이선스",
         categories: {
           translator: "로컬 영한 번역 플러그인",
-          summarizer: "문서 요약 플러그인",
+          summarizer: "로컬 문서 요약 플러그인",
           assistant: "코드 보조 플러그인"
         },
         tiers: {
@@ -571,7 +190,7 @@
         license: "License",
         categories: {
           translator: "Local EN→KO Translator Plugins",
-          summarizer: "Document Summarizer Plugins",
+          summarizer: "Local Document Summarizer Plugins",
           assistant: "Code Assistant Plugins"
         },
         tiers: {
@@ -582,14 +201,16 @@
       }
     };
 
-    const initialParamLang = new URLSearchParams(window.location.search).get("lang");
-    let lang = initialParamLang && initialParamLang.toLowerCase() === "en" ? "en" : "ko";
+    let lang = "ko";
     let manifestData = null;
 
     const elRoot = document.getElementById("plugin-root");
     const elSearch = document.getElementById("search-input");
     const elCategory = document.getElementById("category-select");
     const elVersion = document.getElementById("version-select");
+
+    const ACTIVE_LANG_CLS = "bg-gradient-to-br from-fuchsia-500 to-sky-600 text-white";
+    const INACTIVE_LANG_CLS = "bg-transparent text-slate-400 hover:text-slate-200";
 
     function formatSize(mb) {
       if (!mb) return "";
@@ -662,8 +283,18 @@
       elSearch.placeholder = t.searchPh;
       document.getElementById("lbl-category").textContent = t.category;
       document.getElementById("lbl-version").textContent = t.version;
-      document.getElementById("btn-ko").classList.toggle("active", lang === "ko");
-      document.getElementById("btn-en").classList.toggle("active", lang === "en");
+
+      const btnKo = document.getElementById("btn-ko");
+      const btnEn = document.getElementById("btn-en");
+      btnKo.className = `cursor-pointer px-3.5 py-2 text-xs font-semibold transition-all ${lang === "ko" ? ACTIVE_LANG_CLS : INACTIVE_LANG_CLS}`;
+      btnEn.className = `cursor-pointer px-3.5 py-2 text-xs font-semibold transition-all ${lang === "en" ? ACTIVE_LANG_CLS : INACTIVE_LANG_CLS}`;
+    }
+
+    function buildActionBtnHtml(v, p, dl, t) {
+      if (v.comingSoon || p.comingSoon || !dl.url) {
+        return `<span data-role="dl-btn" class="inline-flex cursor-default items-center gap-1.5 rounded-xl border border-slate-400/25 bg-slate-400/10 px-4 py-2 text-xs font-semibold text-slate-400">${lang === "ko" ? "🚧 준비 중 (테스트)" : "🚧 Coming Soon (Sample)"}</span>`;
+      }
+      return `<a data-role="dl-btn" href="${dl.url}" rel="noopener" class="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-br from-cyan-400 to-sky-600 px-4 py-2.5 text-sm font-bold text-slate-950 transition hover:-translate-y-0.5 hover:opacity-95">⬇ ${t.download}</a>`;
     }
 
     function render() {
@@ -694,7 +325,7 @@
       });
 
       if (filtered.length === 0) {
-        elRoot.innerHTML = `<div class="empty">${t.empty}</div>`;
+        elRoot.innerHTML = `<div class="rounded-2xl border border-dashed border-purple-500/25 bg-u4aSurface py-12 text-center text-sm text-slate-400">${t.empty}</div>`;
         return;
       }
 
@@ -708,16 +339,18 @@
       for (const [cat, items] of grouped.entries()) {
         const catName = getCategoryLabel(cat, plugins);
         html += `
-          <details class="category-panel" open>
-            <summary>
-              <div class="category-title"><span>🧩</span><span>${catName}</span></div>
-              <div class="category-right">
-                <span class="category-count">${items.length}</span>
-                <span class="category-chevron">▾</span>
+          <details class="category-panel mb-6 overflow-hidden rounded-2xl border border-purple-500/25 bg-u4aSurface/60 shadow-xl shadow-black/25" open>
+            <summary class="flex cursor-pointer list-none items-center justify-between border-b border-purple-500/20 bg-gradient-to-r from-purple-500/15 to-cyan-400/5 px-5 py-4 select-none transition hover:from-purple-500/20 hover:to-cyan-400/10">
+              <div class="flex items-center gap-2.5 text-base font-bold text-slate-50">
+                <span>🧩</span><span>${catName}</span>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <span class="rounded-full border border-purple-500/30 bg-slate-900/70 px-2.5 py-0.5 text-xs font-bold text-slate-200">${items.length}</span>
+                <span class="category-chevron text-sm text-slate-400 transition-transform duration-200">▾</span>
               </div>
             </summary>
-            <div class="category-body">
-              <div class="grid">
+            <div class="p-5">
+              <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
                 ${items.map((p) => renderCard(p, t, verFilter)).join("")}
               </div>
             </div>
@@ -731,7 +364,9 @@
       const title = (p.label && (p.label[lang] || p.label.en || p.label.ko)) || p.id;
       const desc = (p.description && (p.description[lang] || p.description.en || p.description.ko)) || "";
       const tierText = (t.tiers && t.tiers[p.tier]) || p.tier || "";
-      const tierCls = p.tier === "light" ? "tier-light" : "tier-standard";
+      const tierCls = p.tier === "light"
+        ? "bg-sky-400/15 text-sky-300"
+        : "bg-fuchsia-500/15 text-fuchsia-300";
       const req = p.requirements || {};
       const versions = getPluginVersions(p);
       const selectedIdx = forcedVer && forcedVer !== "all"
@@ -754,29 +389,33 @@
         return `<option value="${idx}" ${idx === selectedIdx ? "selected" : ""}>v${v.version}${suffix}</option>`;
       }).join("");
 
-      const actionBtn = activeVer.comingSoon || p.comingSoon || !dl.url
-        ? `<span class="btn-disabled" data-role="dl-btn">${lang === "ko" ? "🚧 준비 중 (테스트)" : "🚧 Coming Soon (Sample)"}</span>`
-        : `<a class="btn-download" data-role="dl-btn" href="${dl.url}" rel="noopener">⬇ ${t.download}</a>`;
-
       return `
-        <article class="card" data-plugin-id="${p.id}">
-          <div class="card-top">
-            <div class="card-title">${title}</div>
-            <div class="badges">
-              ${tierText ? `<span class="badge ${tierCls}">${tierText}</span>` : ""}
-              <span class="badge version" data-role="ver-badge">v${activeVer.version}</span>
+        <article data-plugin-id="${p.id}" class="flex flex-col gap-3.5 rounded-2xl border border-purple-500/20 bg-u4aSurface p-5 transition duration-200 hover:-translate-y-0.5 hover:border-cyan-400/55 hover:shadow-[0_12px_32px_rgba(2,132,199,0.14)]">
+          <div class="flex items-start justify-between gap-2.5">
+            <h3 class="text-base font-bold text-white">${title}</h3>
+            <div class="flex shrink-0 items-center gap-1.5">
+              ${tierText ? `<span class="rounded-full px-2.5 py-0.5 text-xs font-bold ${tierCls}">${tierText}</span>` : ""}
+              <span data-role="ver-badge" class="rounded-full border border-white/15 bg-white/10 px-2.5 py-0.5 text-xs font-bold text-slate-200">v${activeVer.version}</span>
             </div>
           </div>
-          <p class="card-desc">${desc}</p>
-          ${noteText ? `<div class="ver-note" data-role="ver-note">📌 ${noteText}</div>` : `<div class="ver-note" data-role="ver-note" style="display:none"></div>`}
-          <div class="specs">
-            ${specPills.map((s) => `<span class="spec-pill">${s}</span>`).join("")}
+
+          <p class="text-sm text-slate-300">${desc}</p>
+
+          <div data-role="ver-note" class="rounded-lg border-l-2 border-cyan-400 bg-cyan-400/10 px-3 py-1.5 text-xs text-cyan-200 ${noteText ? "" : "hidden"}">
+            ${noteText ? `📌 ${noteText}` : ""}
           </div>
-          <div class="card-footer">
-            <div class="meta-small" data-role="meta">${t.license}: ${p.license || "-"}${dl.sizeMb ? " · " + formatSize(dl.sizeMb) : ""}</div>
-            <div class="card-actions">
-              ${versions.length > 1 ? `<select class="card-ver-select" data-plugin-id="${p.id}" aria-label="Select version">${verOptions}</select>` : ""}
-              ${actionBtn}
+
+          <div class="flex flex-wrap gap-2">
+            ${specPills.map((s) => `<span class="rounded-lg border border-slate-400/20 bg-u4aSurface2 px-2.5 py-1 text-xs text-slate-300">${s}</span>`).join("")}
+          </div>
+
+          <div class="mt-auto flex flex-wrap items-center justify-between gap-2.5 border-t border-slate-400/15 pt-3.5">
+            <div data-role="meta" class="text-xs text-slate-400">
+              ${t.license}: ${p.license || "-"}${dl.sizeMb ? " · " + formatSize(dl.sizeMb) : ""}
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              ${versions.length > 1 ? `<select data-plugin-id="${p.id}" aria-label="Select version" class="card-ver-select cursor-pointer rounded-lg border border-cyan-400/35 bg-cyan-400/10 px-2.5 py-2 text-xs font-semibold text-sky-100 outline-none focus:border-cyan-400">${verOptions}</select>` : ""}
+              ${buildActionBtnHtml(activeVer, p, dl, t)}
             </div>
           </div>
         </article>
@@ -796,7 +435,7 @@
       const versions = getPluginVersions(p);
       const v = versions[idx] || versions[0];
       const dl = v.download || {};
-      const card = sel.closest(".card");
+      const card = sel.closest("article");
       if (!card) return;
 
       const badge = card.querySelector('[data-role="ver-badge"]');
@@ -807,9 +446,9 @@
       if (noteEl) {
         if (noteText) {
           noteEl.textContent = `📌 ${noteText}`;
-          noteEl.style.display = "";
+          noteEl.classList.remove("hidden");
         } else {
-          noteEl.style.display = "none";
+          noteEl.classList.add("hidden");
         }
       }
 
@@ -819,9 +458,7 @@
       const oldBtn = card.querySelector('[data-role="dl-btn"]');
       if (oldBtn) {
         const wrapper = document.createElement("div");
-        wrapper.innerHTML = v.comingSoon || p.comingSoon || !dl.url
-          ? `<span class="btn-disabled" data-role="dl-btn">${lang === "ko" ? "🚧 준비 중 (테스트)" : "🚧 Coming Soon (Sample)"}</span>`
-          : `<a class="btn-download" data-role="dl-btn" href="${dl.url}" rel="noopener">⬇ ${t.download}</a>`;
+        wrapper.innerHTML = buildActionBtnHtml(v, p, dl, t);
         oldBtn.replaceWith(wrapper.firstElementChild);
       }
     });
@@ -854,13 +491,14 @@
         populateFilters();
         render();
       } catch (err) {
-        elRoot.innerHTML = `<div class="empty">Failed to load manifest.json (${err.message})</div>`;
+        elRoot.innerHTML = `<div class="rounded-2xl border border-dashed border-purple-500/25 bg-u4aSurface py-12 text-center text-sm text-slate-400">Failed to load manifest.json (${err.message})</div>`;
       }
     }
 
     document.getElementById("btn-ko").addEventListener("click", () => setLanguage("ko", true));
     document.getElementById("btn-en").addEventListener("click", () => setLanguage("en", true));
     window.addEventListener("popstate", () => setLanguage(getLangFromUrl(), false));
+
     elSearch.addEventListener("input", render);
     elCategory.addEventListener("change", () => {
       populateVersionFilter();
