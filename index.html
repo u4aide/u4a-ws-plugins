@@ -39,7 +39,7 @@
   </style>
 </head>
 <body class="min-h-screen text-slate-50 antialiased selection:bg-fuchsia-500/30">
-  <div class="mx-auto max-w-6xl px-5 py-8 pb-16">
+  <div class="mx-auto max-w-6xl px-5 py-8 pb-24">
     <!-- Header -->
     <header class="mb-7 flex flex-wrap items-center justify-between gap-4 border-b border-purple-500/20 pb-6">
       <div class="flex items-center gap-3.5">
@@ -120,8 +120,11 @@
       </div>
     </main>
 
-    <!-- Footer -->
-    <footer class="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-purple-500/20 pt-5 text-xs text-slate-400">
+    <!-- Fixed Footer -->
+  </div>
+
+  <footer class="fixed inset-x-0 bottom-0 z-40 border-t border-purple-500/20 bg-u4aBg/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-3.5 text-xs text-slate-400">
       <div id="footer-copy" class="font-medium text-slate-400">© INFOCG · U4A Solution RnD</div>
       <div class="flex flex-wrap items-center gap-2">
         <a id="lnk-infocg" href="https://infocg.co.kr/" target="_blank" rel="noopener" class="text-cyan-400 transition hover:text-cyan-300">INFOCG 홈페이지</a>
@@ -132,8 +135,8 @@
         <span class="text-slate-600">·</span>
         <a href="./manifest.json" target="_blank" rel="noopener" class="text-cyan-400 transition hover:text-cyan-300">manifest.json</a>
       </div>
-    </footer>
-  </div>
+    </div>
+  </footer>
 
   <script>
     const I18N = {
