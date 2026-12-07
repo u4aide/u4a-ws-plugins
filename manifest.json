@@ -228,11 +228,20 @@
         "gpuRequired": false,
         "recommendedGpu": "Vulkan GPU (VRAM 4GB+)"
       },
-      "download": {
-        "fileName": "",
-        "sizeMb": 1250,
-        "url": ""
-      },
+      "versions": [
+        {
+          "version": "4.1.0",
+          "comingSoon": true,
+          "notes": { "ko": "[테스트] 긴 SAP Help 문서 핵심 3줄 요약 지원", "en": "[Sample] 3-bullet summary for long SAP Help docs" },
+          "download": { "fileName": "", "sizeMb": 1250, "url": "" }
+        },
+        {
+          "version": "4.0.0",
+          "comingSoon": true,
+          "notes": { "ko": "[테스트] 문서 요약 초기 샘플", "en": "[Sample] Initial summarizer preview" },
+          "download": { "fileName": "", "sizeMb": 1220, "url": "" }
+        }
+      ],
       "license": "Apache-2.0"
     },
     {
@@ -242,7 +251,7 @@
         "ko": "로컬 문서 요약 플러그인",
         "en": "Local Document Summarizer Plugins"
       },
-      "version": "4.0.0",
+      "version": "4.0.1",
       "tier": "light",
       "comingSoon": true,
       "label": {
@@ -259,7 +268,20 @@
         "diskSpaceMb": 1200,
         "gpuRequired": false
       },
-      "download": { "fileName": "", "sizeMb": 980, "url": "" },
+      "versions": [
+        {
+          "version": "4.0.1",
+          "comingSoon": true,
+          "notes": { "ko": "[테스트] ABAP 클래스 메서드 주석 추출 정확도 개선", "en": "[Sample] Improved ABAP method doc extraction" },
+          "download": { "fileName": "", "sizeMb": 985, "url": "" }
+        },
+        {
+          "version": "4.0.0",
+          "comingSoon": true,
+          "notes": { "ko": "[테스트] ABAP 요약 초기 샘플", "en": "[Sample] Initial ABAP summarizer preview" },
+          "download": { "fileName": "", "sizeMb": 980, "url": "" }
+        }
+      ],
       "license": "Apache-2.0"
     }
   ]

@@ -574,7 +574,8 @@
       }
     };
 
-    let lang = "ko";
+    const initialParamLang = new URLSearchParams(window.location.search).get("lang");
+    let lang = initialParamLang && initialParamLang.toLowerCase() === "en" ? "en" : "ko";
     let manifestData = null;
 
     const elRoot = document.getElementById("plugin-root");
