@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.1.0",
   "repository": "https://github.com/u4aide/u4a-ws-plugins",
-  "updatedAt": "2026-12-07",
+  "updatedAt": "2026-12-08",
   "plugins": [
     {
       "id": "u4a-en2ko-translator",
@@ -37,7 +37,7 @@
           },
           "download": {
             "fileName": "U4A-WS-PRD-En2Ko-Translator-Plugin-Setup-v4.0.0.exe",
-            "sizeMb": 325.14,
+            "sizeMb": 644.97,
             "url": "https://github.com/u4aide/u4a-ws-plugins/releases/download/translator-opus-v4.0.0/U4A-WS-PRD-En2Ko-Translator-Plugin-Setup-v4.0.0.exe"
           }
         }
