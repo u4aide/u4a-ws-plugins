@@ -18,8 +18,8 @@
         "en": "Lightweight Translator (OPUS-MT · Low-Spec/Fast)"
       },
       "description": {
-        "ko": "저사양 CPU에서도 가볍고 빠르게 동작하는 로컬 영한 번역 플러그인",
-        "en": "Lightweight local EN->KO translator optimized for low-spec CPU PCs"
+        "ko": "저사양 CPU에서도 가볍고 빠르게 동작하는 로컬 영한(EN→KO) · 한영(KO→EN) 번역 플러그인",
+        "en": "Lightweight local EN->KO and KO->EN translator optimized for low-spec CPU PCs"
       },
       "installFolder": "u4a-en2ko-translator",
       "requirements": {
