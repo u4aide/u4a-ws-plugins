@@ -25,7 +25,7 @@
       "requirements": {
         "os": "Windows 10/11 64-bit",
         "minRamGb": 4,
-        "diskSpaceMb": 500,
+        "diskSpaceMb": 900,
         "gpuRequired": false
       },
       "versions": [
@@ -80,7 +80,7 @@
           },
           "download": {
             "fileName": "U4A-WS-PRD-En2Ko-HyMT2-Plugin-Setup-v4.0.0.exe",
-            "sizeMb": 1106.73,
+            "sizeMb": 1106.99,
             "url": "https://github.com/u4aide/u4a-ws-plugins/releases/download/translator-hymt2-v4.0.0/U4A-WS-PRD-En2Ko-HyMT2-Plugin-Setup-v4.0.0.exe"
           }
         }
