@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.1.0",
   "repository": "https://github.com/u4aide/u4a-ws-plugins",
-  "updatedAt": "2026-12-08",
+  "updatedAt": "2026-12-17",
   "plugins": [
     {
       "id": "u4a-en2ko-translator",
@@ -11,7 +11,7 @@
         "en": "Local EN→KO Translator Plugins"
       },
       "direction": "en->ko",
-      "version": "4.0.0",
+      "version": "3.6.6",
       "tier": "light",
       "label": {
         "ko": "경량 번역 (OPUS-MT · 저사양/빠름)",
@@ -25,20 +25,20 @@
       "requirements": {
         "os": "Windows 10/11 64-bit",
         "minRamGb": 4,
-        "diskSpaceMb": 900,
+        "diskSpaceMb": 1000,
         "gpuRequired": false
       },
       "versions": [
         {
-          "version": "4.0.0",
+          "version": "3.6.6",
           "notes": {
             "ko": "최초 정식 배포 (OPUS-MT INT8 ONNX · CPU 전용)",
             "en": "Initial release (OPUS-MT INT8 ONNX · CPU only)"
           },
           "download": {
-            "fileName": "U4A-WS-PRD-En2Ko-Translator-Plugin-Setup-v4.0.0.exe",
-            "sizeMb": 644.97,
-            "url": "https://github.com/u4aide/u4a-ws-plugins/releases/download/translator-opus-v4.0.0/U4A-WS-PRD-En2Ko-Translator-Plugin-Setup-v4.0.0.exe"
+            "fileName": "U4A-WS-PRD-En2Ko-Translator-Plugin-Setup-v3.6.6.exe",
+            "sizeMb": 644.99,
+            "url": "https://github.com/u4aide/u4a-ws-plugins/releases/download/translator-opus-v3.6.6/U4A-WS-PRD-En2Ko-Translator-Plugin-Setup-v3.6.6.exe"
           }
         }
       ],
@@ -52,7 +52,7 @@
         "en": "Local EN→KO Translator Plugins"
       },
       "direction": "en->ko",
-      "version": "4.0.0",
+      "version": "3.6.6",
       "tier": "standard",
       "label": {
         "ko": "고품질 번역 (Hy-MT2 · 중/고사양)",
@@ -73,15 +73,15 @@
       },
       "versions": [
         {
-          "version": "4.0.0",
+          "version": "3.6.6",
           "notes": {
             "ko": "최초 정식 배포 (Hy-MT2-1.8B Q4_K_M · Vulkan GPU/CPU 자동 폴백)",
             "en": "Initial release (Hy-MT2-1.8B Q4_K_M · Vulkan GPU/CPU auto-fallback)"
           },
           "download": {
-            "fileName": "U4A-WS-PRD-En2Ko-HyMT2-Plugin-Setup-v4.0.0.exe",
-            "sizeMb": 1106.99,
-            "url": "https://github.com/u4aide/u4a-ws-plugins/releases/download/translator-hymt2-v4.0.0/U4A-WS-PRD-En2Ko-HyMT2-Plugin-Setup-v4.0.0.exe"
+            "fileName": "U4A-WS-PRD-En2Ko-HyMT2-Plugin-Setup-v3.6.6.exe",
+            "sizeMb": 1106.98,
+            "url": "https://github.com/u4aide/u4a-ws-plugins/releases/download/translator-hymt2-v3.6.6/U4A-WS-PRD-En2Ko-HyMT2-Plugin-Setup-v3.6.6.exe"
           }
         }
       ],
