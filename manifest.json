@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.1.0",
   "repository": "https://github.com/u4aide/u4a-ws-plugins",
-  "updatedAt": "2026-12-17",
+  "updatedAt": "2026-12-18",
   "plugins": [
     {
       "id": "u4a-en2ko-translator",
@@ -37,7 +37,7 @@
           },
           "download": {
             "fileName": "U4A-WS-PRD-En2Ko-Translator-Plugin-Setup-v3.6.6.exe",
-            "sizeMb": 644.99,
+            "sizeMb": 645.00,
             "url": "https://github.com/u4aide/u4a-ws-plugins/releases/download/translator-opus-v3.6.6/U4A-WS-PRD-En2Ko-Translator-Plugin-Setup-v3.6.6.exe"
           }
         }
@@ -80,7 +80,7 @@
           },
           "download": {
             "fileName": "U4A-WS-PRD-En2Ko-HyMT2-Plugin-Setup-v3.6.6.exe",
-            "sizeMb": 1106.98,
+            "sizeMb": 1106.99,
             "url": "https://github.com/u4aide/u4a-ws-plugins/releases/download/translator-hymt2-v3.6.6/U4A-WS-PRD-En2Ko-HyMT2-Plugin-Setup-v3.6.6.exe"
           }
         }
