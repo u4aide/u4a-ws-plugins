@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.1.0",
   "repository": "https://github.com/u4aide/u4a-ws-plugins",
-  "updatedAt": "2026-12-18",
+  "updatedAt": "2026-12-28",
   "plugins": [
     {
       "id": "u4a-en2ko-translator",
@@ -82,6 +82,63 @@
             "fileName": "U4A-WS-PRD-En2Ko-HyMT2-Plugin-Setup-v3.6.6.exe",
             "sizeMb": 1106.99,
             "url": "https://github.com/u4aide/u4a-ws-plugins/releases/download/translator-hymt2-v3.6.6/U4A-WS-PRD-En2Ko-HyMT2-Plugin-Setup-v3.6.6.exe"
+          }
+        }
+      ],
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "u4a-helper",
+      "category": "helper",
+      "categoryLabel": {
+        "ko": "사용법 도우미 플러그인",
+        "en": "Usage Helper Plugins"
+      },
+      "version": "0.1.0",
+      "tier": "light",
+      "label": {
+        "ko": "U4A 도우미 (찾기 창 안내)",
+        "en": "U4A Helper (Find Window Guide)"
+      },
+      "description": {
+        "ko": "찾기 창(Ctrl+Shift+F)에서 사용법을 물으면 버튼 위치를 알려 주는 로컬 AI 도우미",
+        "en": "Local AI helper: ask how to do something in the Find window (Ctrl+Shift+F) and it points at the button"
+      },
+      "installFolder": "u4a-helper",
+      "requirements": {
+        "os": "Windows 10/11 64-bit",
+        "minRamGb": 8,
+        "diskSpaceMb": 7000,
+        "gpuRequired": false
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "notes": {
+            "ko": "최초 배포 (gemma4 E2B 파인튜닝 · llama.cpp). 도우미를 지원하는 U4A Workspace 버전이 필요합니다.",
+            "en": "Initial release (fine-tuned gemma4 E2B · llama.cpp). Requires a U4A Workspace version that supports the helper."
+          },
+          "download": {
+            "fileName": "U4A-WS-PRD-Helper-Plugin-Setup-v0.1.0.exe",
+            "sizeMb": 3279.18,
+            "url": "https://github.com/u4aide/u4a-ws-plugins/releases/download/helper-v0.1.0/U4A-WS-PRD-Helper-Plugin-Setup-v0.1.0.exe",
+            "parts": [
+              {
+                "fileName": "U4A-WS-PRD-Helper-Plugin-Setup-v0.1.0.exe",
+                "sizeMb": 2.01,
+                "url": "https://github.com/u4aide/u4a-ws-plugins/releases/download/helper-v0.1.0/U4A-WS-PRD-Helper-Plugin-Setup-v0.1.0.exe"
+              },
+              {
+                "fileName": "U4A-WS-PRD-Helper-Plugin-Setup-v0.1.0-1.bin",
+                "sizeMb": 1809.98,
+                "url": "https://github.com/u4aide/u4a-ws-plugins/releases/download/helper-v0.1.0/U4A-WS-PRD-Helper-Plugin-Setup-v0.1.0-1.bin"
+              },
+              {
+                "fileName": "U4A-WS-PRD-Helper-Plugin-Setup-v0.1.0-2.bin",
+                "sizeMb": 1467.19,
+                "url": "https://github.com/u4aide/u4a-ws-plugins/releases/download/helper-v0.1.0/U4A-WS-PRD-Helper-Plugin-Setup-v0.1.0-2.bin"
+              }
+            ]
           }
         }
       ],

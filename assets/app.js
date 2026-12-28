@@ -39,6 +39,10 @@ const I18N = {
         latest: "최신",
         download: "다운로드",
         comingSoon: "준비 중",
+        partsTitle: (n, size) => `파일 ${n}개를 모두 받아 주세요 (${size})`,
+        partsHelp: (exe) => `모두 <b>같은 폴더</b>에 받은 뒤 <b>${exe}</b>을 실행하세요. 하나라도 빠지면 설치되지 않습니다.`,
+        partInstaller: "설치 파일",
+        partData: "데이터",
         empty: "조건에 맞는 플러그인이 없습니다.",
         loadFailed: "플러그인 목록을 불러오지 못했습니다.",
         os: "운영체제",
@@ -52,7 +56,8 @@ const I18N = {
         categories: {
             translator: "로컬 영한 번역 플러그인",
             summarizer: "로컬 문서 요약 플러그인",
-            assistant: "코드 보조 플러그인"
+            assistant: "코드 보조 플러그인",
+            helper: "사용법 도우미 플러그인"
         },
         tiers: { light: "경량", standard: "고품질", high: "최고사양" }
     },
@@ -75,6 +80,10 @@ const I18N = {
         latest: "Latest",
         download: "Download",
         comingSoon: "Coming Soon",
+        partsTitle: (n, size) => `Download all ${n} files (${size})`,
+        partsHelp: (exe) => `Save them in the <b>same folder</b>, then run <b>${exe}</b>. Setup fails if any file is missing.`,
+        partInstaller: "Installer",
+        partData: "Data",
         empty: "No plugins match your filter.",
         loadFailed: "Failed to load the plugin list.",
         os: "OS",
@@ -88,7 +97,8 @@ const I18N = {
         categories: {
             translator: "Local EN→KO Translator Plugins",
             summarizer: "Local Document Summarizer Plugins",
-            assistant: "Code Assistant Plugins"
+            assistant: "Code Assistant Plugins",
+            helper: "Usage Helper Plugins"
         },
         tiers: { light: "Light", standard: "High Quality", high: "Pro" }
     }
@@ -274,6 +284,31 @@ function renderSpecList(requirements) {
     ).join("");
 }
 
+// GitHub 는 파일 하나가 2GB 를 넘을 수 없어, 큰 설치 파일은 download.parts 로 나눠 올린다
+function getParts(plugin, version) {
+    let download = version.download || {};
+
+    return !version.comingSoon && !plugin.comingSoon && Array.isArray(download.parts) ? download.parts : [];
+}
+
+function renderParts(parts, totalMb) {
+    let text = I18N[lang];
+    let rows = parts.map((part, i) => {
+        let exe = part.fileName.endsWith(".exe");
+
+        return `<li><a href="${part.url}" rel="noopener" class="flex items-center gap-2 rounded-xl bg-accent-solid px-4 py-2 text-sm font-medium text-white transition hover:bg-accent-hover">${DOWNLOAD_ICON}<span>${i + 1}. ${exe ? text.partInstaller : text.partData} (${part.fileName.slice(part.fileName.indexOf("-v") + 1)})</span><span class="ml-auto font-normal opacity-80">${formatSize(part.sizeMb)}</span></a></li>`;
+    }).join("");
+    let exeIndex = parts.findIndex((part) => part.fileName.endsWith(".exe"));
+
+    return `
+        <div class="mt-3 flex flex-col gap-2">
+            <p class="text-sm font-medium">${text.partsTitle(parts.length, formatSize(totalMb))}</p>
+            <ol class="flex flex-col gap-2">${rows}</ol>
+            <p class="text-xs leading-relaxed text-ink-mute">${text.partsHelp(`${exeIndex + 1}. ${text.partInstaller}`)}</p>
+        </div>
+    `;
+}
+
 /**
  * 플러그인 카드 하나의 HTML 을 만든다.
  * 필터에서 고른 버전이나 카드에서 고른 버전(selectedIndex)이 바뀌면 카드를 통째로 다시 그린다.
@@ -285,6 +320,7 @@ function renderCard(plugin, selectedIndex) {
     let version = versionList[index];
     let tier = text.tiers[plugin.tier] || plugin.tier || "";
     let note = pickText(version.notes);
+    let parts = getParts(plugin, version);
 
     let tierBadge = tier
         ? `<span class="rounded-full bg-accent-tint px-2.5 py-0.5 text-xs font-medium text-ink-soft">${tier}</span>`
@@ -309,8 +345,9 @@ function renderCard(plugin, selectedIndex) {
             <dl class="mt-4 mb-5 divide-y divide-line border-y border-line text-xs">${renderSpecList(plugin.requirements || {})}</dl>
             <div class="mt-auto flex flex-wrap items-center justify-between gap-3">
                 <span class="text-xs text-ink-mute">${text.license} ${plugin.license || "-"}</span>
-                <div class="flex flex-wrap items-center gap-2">${versionSelect}${renderActionButton(plugin, version)}</div>
+                <div class="flex flex-wrap items-center gap-2">${versionSelect}${parts.length ? "" : renderActionButton(plugin, version)}</div>
             </div>
+            ${parts.length ? renderParts(parts, version.download.sizeMb) : ""}
         </article>
     `;
 }
