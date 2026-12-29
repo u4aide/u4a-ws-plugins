@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.1.0",
   "repository": "https://github.com/u4aide/u4a-ws-plugins",
-  "updatedAt": "2026-12-28",
+  "updatedAt": "2026-12-29",
   "plugins": [
     {
       "id": "u4a-en2ko-translator",
@@ -94,7 +94,7 @@
         "ko": "사용법 도우미 플러그인",
         "en": "Usage Helper Plugins"
       },
-      "version": "0.1.0",
+      "version": "0.1.1",
       "tier": "light",
       "label": {
         "ko": "U4A 도우미 (찾기 창 안내)",
@@ -112,6 +112,35 @@
         "gpuRequired": false
       },
       "versions": [
+        {
+          "version": "0.1.1",
+          "notes": {
+            "ko": "시스템 정보(워크스페이스 버전·접속 서버) 질문 추가, 안내 단계 번호 수정, 15분 동안 쓰지 않으면 메모리 해제. 설치하면 이전 모델 파일을 지웁니다.",
+            "en": "Answers system information questions, fixes step numbering, frees memory after 15 idle minutes. Removes the previous model file."
+          },
+          "download": {
+            "fileName": "U4A-WS-PRD-Helper-Plugin-Setup-v0.1.1.exe",
+            "sizeMb": 3279.18,
+            "url": "https://github.com/u4aide/u4a-ws-plugins/releases/download/helper-v0.1.1/U4A-WS-PRD-Helper-Plugin-Setup-v0.1.1.exe",
+            "parts": [
+              {
+                "fileName": "U4A-WS-PRD-Helper-Plugin-Setup-v0.1.1.exe",
+                "sizeMb": 2.01,
+                "url": "https://github.com/u4aide/u4a-ws-plugins/releases/download/helper-v0.1.1/U4A-WS-PRD-Helper-Plugin-Setup-v0.1.1.exe"
+              },
+              {
+                "fileName": "U4A-WS-PRD-Helper-Plugin-Setup-v0.1.1-1.bin",
+                "sizeMb": 1809.98,
+                "url": "https://github.com/u4aide/u4a-ws-plugins/releases/download/helper-v0.1.1/U4A-WS-PRD-Helper-Plugin-Setup-v0.1.1-1.bin"
+              },
+              {
+                "fileName": "U4A-WS-PRD-Helper-Plugin-Setup-v0.1.1-2.bin",
+                "sizeMb": 1467.19,
+                "url": "https://github.com/u4aide/u4a-ws-plugins/releases/download/helper-v0.1.1/U4A-WS-PRD-Helper-Plugin-Setup-v0.1.1-2.bin"
+              }
+            ]
+          }
+        },
         {
           "version": "0.1.0",
           "notes": {
